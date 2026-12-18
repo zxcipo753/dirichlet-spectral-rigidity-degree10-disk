@@ -1,0 +1,1932 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.06in,top=1in,bottom=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Generic Dirichlet spectral rigidity for degree-ten perturbations of the disk},pdfauthor={Peiwei Wu and Qian Peng},pdfsubject={Inverse spectral geometry of strictly convex planar domains}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\DeclareMathOperator{\Tr}{Tr}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{Generic Dirichlet spectral rigidity\\for degree-ten perturbations of the disk}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 19, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider the exact radial graphs \(r=1+ef(\theta)\), where \(f\) is a real
+trigonometric polynomial supported on harmonics two through ten. For an
+open dense set of profiles of full Lebesgue measure, every sufficiently
+small positive amplitude gives a domain determined by its Dirichlet
+spectrum among bounded real-analytic strictly convex planar domains, up to
+Euclidean isometries. Neither domain is required to have a symmetry.
+We control the boundary difference on its own scale by cancelling finite
+Taylor jets of heat gradients. Periodic polygons then bound the Fourier
+support of a normalized difference, and frequency splittings of disk
+doublets give alignment to order 460. This places two independent boundary
+germs inside the range of a quantitative local inverse constructed from
+six returns of one diameter. Two consecutive orders of four return traces
+separate the remaining Taylor coefficients without an infinite
+nonresonance assumption. The finite rank and order bounds are certified
+by exact arithmetic.
+\end{abstract}
+
+{\small\tableofcontents}
+\clearpage
+
+\section{Statement and strategy}
+Write \(\Delta_D\) for the positive Dirichlet Laplacian, and count its
+eigenvalues with multiplicities. Put
+\[
+ \mathcal P=\left\{ f(\theta)=\sum_{2\le |j|\le10}f_j e^{ij\theta}:
+       f_{-j}=\overline{f_j}\right\},\qquad
+ \Omega_y=\{r(\cos\theta,\sin\theta):0\le r<1+y(\theta)\}.
+\]
+We use the Euclidean topology and Lebesgue measure in the real and imaginary
+parts of \(f_2,\ldots,f_{10}\). In particular \(\dim_{\mathbb R}\mathcal P=18\);
+neither component of the second harmonic has been removed. For any boundary
+function we use \(y_j=(2\pi)^{-1}\int_0^{2\pi}y(\theta)e^{-ij\theta}\,d\theta\).
+
+\begin{theorem}\label{thm:main}
+There is an open dense set \(\mathcal G\subset\mathcal P\) with null complement
+such that for each \(f\in\mathcal G\) there exists \(e_0(f)>0\) with the following
+property. For every \(0<e<e_0(f)\), the domain \(\Omega_{ef}\) is strictly convex
+and any bounded real-analytic strictly convex planar domain with the same
+Dirichlet spectrum is its Euclidean image, possibly reflected.
+\end{theorem}
+
+This is a statement about pairs, not just deformations. There is no hypothesis
+of closeness, symmetry, simplicity of the length spectrum or a lower bound on
+the radius of analyticity of a competing boundary. The reference graph is
+\emph{exactly} \(ef\): there is no remainder of order \(e^2\). The smallness
+threshold need not be uniform in the profile. In particular we do not assert
+determination for all analytic perturbations of a circle. Strict convexity
+on the reference side follows at once by continuity in \(C^2\).
+
+\subsection{Relation to earlier results}
+Kac's question \cite{Kac} asks what can be recovered from a single spectrum.
+It is important here to specify both the reference set and the class against
+which uniqueness is tested.
+
+\paragraph{Heat invariants and near-boundary orbits.}
+Melrose's Canberra lectures of 1995 \cite[\S\S11--14]{MelLect} explain both the
+disk argument and the limitations of the heat invariants. The high curvature
+squares and the compactness mechanism in his separate manuscript
+\cite{MelHeat} are fundamental here; see also Osgood--Phillips--Sarnak
+\cite{OPS} on isospectral sets. Compactness for one spectrum does not
+control the quotient of two nearby boundaries by their distance as the
+spectrum varies. Section~2 obtains this control. Marvizi--Melrose
+\cite[\S\S5--9]{MM} extract invariants from near-boundary billiard lengths,
+establish a partial converse to the Poisson relation and obtain a
+two-parameter family of spectrally isolated regions including the circles
+\cite{MMshort}. Isolation in a neighborhood does not by itself exclude a
+second domain outside it. Here we use extrema in individual winding-one
+windows, not injectivity of the sequence of near-boundary invariants.
+
+\paragraph{Ellipses and deformations.}
+Hezari--Zelditch \cite{HZ12,HZJ} prove infinitesimal rigidity of ellipses
+for smooth variations with the symmetries of an ellipse, first by wave
+variation and then by concentration of eigenfunctions. Their 2019 preprint
+and 2022 Annals article \cite{HZ22} are one further result: a sufficiently
+small-eccentricity ellipse is determined even against \emph{all smooth}
+competitors, without convexity or symmetry on that side, for either the
+Dirichlet or the Neumann spectrum separately. This is stronger
+on competitors than Theorem~\ref{thm:main}, but it requires an ellipse as
+reference. Their near-circle heat estimates and visibility of periods below
+the perimeter (Proposition 2.1 and Theorem 1.4 of the preprint) are
+especially close to our starting point. We include the
+fixed-window calculation because we also need the relative phases and,
+at an isolated diameter, the entire return symbol.
+
+De Simoi--Kaloshin--Wei \cite{DSKW} prove dynamical rigidity for
+length-isospectral deformations within the reflection-symmetric, sufficiently
+smooth near-circle class. Their Laplace application uses generic dynamical
+hypotheses; the visibility argument of \cite[Theorem 1.6 of the preprint]{HZ22}
+gives Laplace rigidity for axially symmetric near-circle deformations.
+Neither result supplies a
+path between two arbitrary isospectral domains. Popov--Topalov
+\cite[Theorems 4 and 5]{PT} obtain normal-form invariants under weak
+isospectrality of families. Their planar bouncing-ball application uses
+commuting symmetries, an elliptic 4-elementary orbit and twist. They obtain
+infinite-order contact along the deformation, hence equality in the analytic
+case, including near ellipses outside the specified exceptions. The KAM
+method accommodates weaker spectral information along a family; our
+problem gives exact spectra at two endpoints but no family. Their later
+elliptic nondegeneracy and rigidity result \cite{PT24} concerns Liouville
+billiard tables of classical type on the ellipsoid, not general plane domains.
+
+\paragraph{Analytic determination from reflected rays.}
+Zelditch \cite{Z00} recovers analytic domains in a class with two reflection
+symmetries and a distinguished nondegenerate bouncing ball of simple length.
+The localized boundary expansion in \cite{Z04,Z09} leads to determination
+within classes with a reversing reflection or prescribed dihedral symmetries,
+with hypotheses on the multiplicities of iterate lengths. Hezari--Zelditch
+\cite{HZC} treat central symmetry, with nondegeneracy, a cubic condition
+and multiplicity one at the orbit length and its double. Their genericity
+within centrally symmetric convex domains does not make those domains
+generic among unrestricted profiles. These theorems identify
+or relate endpoint germs by symmetry. Quantum monodromy and recovery of
+normal forms are established techniques \cite{SZ,ISZ}. The difficulty of
+inverting for independent ends is discussed in \cite[\S1.4]{Z09}.
+Our argument uses low-degree terms in the Weyl symbols at consecutive
+orders to separate the ends. We do not claim global inversion from one
+unmarked orbit: other spectral data put the jets in a small neighborhood
+before the return map is inverted.
+
+\paragraph{Two meanings of genericity.}
+Xiyu Hu's December 2026 preprint \cite[Theorem 1.1 and Remark 7.3]{Hu}
+states that the uniqueness locus among compact convex bodies with interior,
+modulo isometries, is a dense \(G_\delta\) for the Hausdorff metric, also
+relatively on each nonempty slice with area and perimeter both prescribed. It allows
+\emph{all} convex bodies as competitors. Even granting that conclusion, a
+compact set of our smooth reference bodies is closed with empty interior
+by polygonal approximation. The admissible coefficient set near the disk
+is a countable union of compact subsets, so the entire family can be missed
+by an ambient residual set. On a noncircular slice the same observation
+uses the polygonal approximations preserving area and perimeter in
+\cite[Proposition 6.2]{Hu}; the circular slice is a singleton. As Hu
+explains in Remark 7.3, the small-time expansion at a fixed polygon does
+not pass directly to an individual smooth limit. Even residuality in
+coefficient space would imply
+neither full Lebesgue measure nor an interval of all small amplitudes on
+each good ray. Conversely, Theorem~\ref{thm:main} neither treats rough
+competitors nor gives ambient residuality. The two genericity assertions
+have different quantifiers.
+
+\subsection{Proof architecture}
+Fix \(f\) and let \(e\downarrow0\) along an arbitrary sequence, choosing a
+possibly different competitor at each term. We will argue by contradiction
+against a sequence of noncongruent competitors. After translation let \(z\)
+denote the competing radial displacement. Sections~2--4 give compactness of
+\((z-ef)/\|z-ef\|_2\) whenever the denominator is at least \(c e^K\), and
+show that every limit is supported through \(10K\). We first take \(K=1\),
+then \(K=460\). Sections~5--6 use the measured frequency gaps to eliminate
+these limits modulo motions. The result is \(z-ef=o(e^{460})\) in every
+fixed smooth norm, even for smooth strictly convex competitors.
+
+Section~7 isolates a common diameter and six iterates and identifies all
+their local trace coefficients. In Section~8 the first twenty orders in
+the transverse scaling determine the cap jets through degree twenty
+within the neighborhood provided by alignment. Section~9 uses four of the
+same returns to continue the jets indefinitely. Only then do we need real
+analyticity of the competitor. Section~10 proves genericity, including a
+vanishing-order bound for the finite inverse. The companion \texttt{verify.py}
+checks the finite arithmetic, not the analytic implications.
+
+We use the fixed-domain local heat theorem, elliptic regularity,
+propagation for the smooth Dirichlet problem, the calculus of elliptic
+Fourier integral operators on canonical graphs, and stationary phase.
+We specify below where these standard results enter. All estimates in a
+fixed derivative order may depend on that order and on \(f\).
+
+\section{The heat input, including normalization}
+
+\subsection{Interior Dirichlet coefficients}
+
+\begin{lemma}[Interior heat coefficients]\label{lem:heat}
+Let \(H_m\) be the coefficient of \(t^{m+1/2}\) in
+\(\operatorname{Tr}\exp(-t\Delta_D)\), \(m\ge0\). With \(s\) arclength,
+\(\kappa_j=\partial_s^j\kappa\), one has
+\[
+ \begin{aligned}
+ H_m&=c_m\int \kappa_m^2\,ds+\int P_m(\kappa_0,\ldots,\kappa_{m-1})\,ds,\\
+ c_m&=\frac{(-1)^{m+2}\mathrm B(m+3/2,m+3/2)}{16\pi^{3/2}(m+2)!}\ne0 .
+ \end{aligned}\tag{1}
+\]
+Here \(\mathrm B\) denotes the beta function, \(P_0=0\), and every monomial
+of \(P_m\) has at least three factors and weight \(2m+2\) when \(\kappa_j\)
+is assigned weight \(j+1\).
+\end{lemma}
+
+\begin{proof}
+For the nonvanishing and structure see also \cite[\S2, Proposition 1]{MelHeat}.
+We compute the constant directly to specify the interior normalization.
+The standard Seeley--Greiner local heat expansion~\cite{Greiner} for a fixed smooth compact
+manifold with smooth Dirichlet boundary expresses these coefficients in flat
+dimension two as integrals of universal boundary jet polynomials. Only the
+fixed-metric expansion is needed. In distance/arclength coordinates the metric is
+\(dr^2+(1-r\kappa(s))^2ds^2\); scaling gives the weight just stated. We can
+take the density invariant under reversal of the arclength coordinate by
+averaging. Modulo total derivatives, the highest differentiated variable in
+each monomial of positive derivative order can be made to occur at least
+twice. Indeed integrate \(A\kappa_{j-1}^b\kappa_j\) by parts as
+\(-A'\kappa_{j-1}^{b+1}/(b+1)\) with \(A\) only using lower derivatives.
+This lowers the highest index if it was unique. Weight then gives (1) except
+for the value of \(c_m\).
+
+Here is a way of determining that value without a regularized single-layer
+determinant. Take the flat cylinder \((\mathbb R/2\pi\mathbb Z)\times[0,h]\)
+with Dirichlet ends and vary the bottom to the graph \(-u(x)\), so positive
+velocity points outwards. Denote the heat trace by \(T_t(u)\) and the
+translation-invariant Hessian at zero by
+\[
+ \frac1{2\pi}D^2T_t(0)[e^{ikx},e^{-ikx}]=L_t(k),\qquad k\in\mathbb Z.
+\]
+It is real and even. We justify two technical points about this Hessian.
+
+\begin{itemize}
+\item At fixed \(t>0\), \(L_t(k)=O_t(1+k^2)\). Indeed the trace is analytic on a
+  small \(C^1\) graph ball, with a polynomial bound in \(1/t\) for \(0<t\le1\).
+  To see this pull back by \((x,r)\mapsto(x,r-\chi(r)u(x))\), with \(\chi=1\)
+  at the bottom and zero near the top. In unweighted coordinates the
+  resolvent is \((zJ_u-K_u)^{-1}J_u\) with mass density \(J_u\) and energy
+  form \(K_u\). These are analytic small perturbations in form norms, also
+  for complex \(u\) by complexifying the coefficients. On rays
+  \(\arg z=\pm\alpha\), \(0<\alpha<\pi/2\), joined by a small arc below the
+  first eigenvalue, sandwich \(zJ_u-K_u\) on both sides by
+  \((\Delta_0+|z|)^{-1/2}\), \(\Delta_0\) the unperturbed positive operator.
+  At zero graph the middle operator has a uniformly bounded inverse by the
+  scalar spectral theorem; the change has norm \(O(\|u\|_{C^1})\) by the
+  energy and mass bounds. The sandwich factors are uniformly in Schatten
+  class 4 by the explicit cylinder eigenvalues \(k^2+\pi^2j^2/h^2, j\ge1\).
+  Thus the resolvent is uniformly Hilbert--Schmidt. Integrate its square
+  against \(-e^{-tz}/(2\pi i t)\) around the positive spectrum. This gives
+  the trace by residues for real graphs (similarity by the mass density),
+  and an analytic extension bounded by \(C t^{-2}\). Cauchy estimates prove
+  the assertion and give the same time bound for fixed higher derivatives.
+\item Here are details justifying two variations of the expansion \emph{without any
+  parameter-uniform remainder theorem}. Restrict to \(u=z u_*\) for any
+  fixed real smooth graph direction. Choose \(r>0\) so the preceding bound
+  holds on \(|z|\le8r\) and all local coefficients are holomorphic there.
+  The latter follows from the local jet polynomials: the only graph metric
+  denominators are powers of \((1+z^2(u_*')^2)^{1/2}\), on the branch at 1.
+  The area is affine. Subtract all terms through \(t^N\), for an integer
+  \(N>0\). The analytic remainder \(R_t(z)\) is bounded by \(C_N t^{-2}\)
+  there, while \(R_t(z)/t^N\to0\) \emph{pointwise} on \([-r,r]\). By bounded
+  convergence applied to indicators, for all small \(t\) the set on that
+  interval with \(|R_t|\le t^N\) has measure at least \(r\). Choose \(n\)
+  points there with mutual spacing at least \(r/(2n)\), greedily deleting
+  intervals of length \(r/n\). Lagrange interpolation on \(|z|\le r\) bounds
+  the interpolant by \(t^N(8n)^{n-1}/(n-1)!\le t^N C_0^n\): at the \(j\)-th
+  ordered node the product of distances is at least
+  \((r/(2n))^{n-1}(j-1)!(n-j)!\). The contour interpolation remainder on
+  \(|\xi|=8r\) is at most \(C'_N t^{-2}(2/7)^n\) by the product of the
+  ratios \(|z-z_j|/|\xi-z_j|\). For any desired error \(O(t^M)\), first
+  choose \(n=\lceil A\log(1/t)\rceil\) with \(A\log(7/2)>M+2\), then
+  \(N>M+A\log C_0\). Cauchy's estimate at zero proves the differentiated
+  expansion to the requested order. Polarization gives mixed derivatives.
+\end{itemize}
+
+Off the boundary diagonal the convolution kernel of the Hessian is
+\[
+ K_t(d)=t\int_0^t N_s(d)N_{t-s}(d)\,ds,\quad
+ N_s(x-x')=\partial_{\nu_x}\partial_{\nu_{x'}}p_s((x,0),(x',0)), \tag{2}
+\]
+where \(p_s\) is the \emph{interior} Dirichlet heat kernel. For clarity, the
+first variation of the heat kernel at fixed interior points solves the heat
+equation with zero initial data and boundary data \(-u\partial_\nu p\).
+Green's formula gives the time convolution of the two normal derivatives
+against \(u\), with positive sign. Tracing and using the semigroup gives
+\(t\int u(x)N_t(0)\,dx\) at the flat graph (the moving-volume boundary
+term vanishes). Vary again on a disjoint support: the points, normals, speeds
+and surface measure on the first support do not change. Taking both normal
+derivatives of that convolution gives (2). These operations can equivalently
+be obtained by differentiating the pulled-back parabolic problem: for positive
+times smooth dependence follows by the resolvent construction and elliptic
+regularity; the fixed-point derivative has zero initial data by testing on
+interior initial data. For separated supports the endpoint time integrals
+after taking boundary derivatives converge with exponential decay. In the
+first trace identity the semigroup convolution of normals is integrable
+by the eigenfunction expansion (or positivity of the two Poisson kernels).
+
+We must not assume (2) describes the diagonal. The method of images gives
+on \(|d|\le\pi\) the leading expression
+\[
+ N_s(d)=(4\pi)^{-1}s^{-2} e^{-d^2/(4s)}
+\]
+up to the other images: the tangential Gaussian is periodized and the
+vertical normal factor has relative error \(O(e^{-c/s})\) for small \(s\).
+In particular \(K_t(d)=O_t(|d|^{-2})\) near zero by splitting the integral
+at \(t/2\). Its even extension as a distribution obtained by subtracting
+the constant of a test function and symmetrizing has Fourier coefficients
+\(O_t(1+|k|)\), by \(|1-\cos kd|\le\min(2,k^2d^2/2)\). The true Hessian
+kernel differs by a distribution supported at zero, hence a finite sum of
+delta derivatives. Evenness and the \(C^1\) bound leave only orders 0 and 2.
+Consequently
+\[
+ L_t(k)-L_t(0)-k^2(L_t(1)-L_t(0))
+ =\int_{-\pi}^{\pi} K_t(d)[\cos(kd)-1-k^2(\cos d-1)]\,dd . \tag{3}
+\]
+There is no unknown contact term in (3).
+
+The bracket vanishes to order four. We can use the leading images and
+extend to the line up to \(O(t^\infty)\): each discarded image or Gaussian
+tail gains \(e^{-c/t}\) with a wider Gaussian left over, and integration of
+\(|d|^4\) against that product gives \(O((s(t-s)/t)^{5/2})\), integrable
+against \(s^{-2}(t-s)^{-2}\). With \(v=s/t,\ w=v(1-v)\), the result is
+\[
+ \frac{t^{-3/2}}{8\pi^{3/2}}\int_0^1 w^{-3/2}
+ [e^{-twk^2}-1-k^2(e^{-tw}-1)]\,dv .
+\]
+The series starts at degree two, so termwise expansion is integrable. At
+degree \(l=m+2\) the factor is
+\((-1)^l\mathrm B(l-1/2,l-1/2)(k^{2l}-k^2)/(8\pi^{3/2}l!)\).
+At the flat graph only the curvature-square-derivative term contributes
+to the Hessian of \(H_m\), giving \(2c_m(k^{2l}-k^2)\) in (3). This proves
+(1), e.g. \(c_0=1/(256\sqrt\pi),\ c_1=-1/(4096\sqrt\pi)\).
+
+\end{proof}
+\subsection{Smooth convergence and the initial rate}
+
+Area, perimeter \(P\) and all \(H_m\) coincide. For the competitor,
+\(\|\kappa-2\pi/P\|_2^2=\int\kappa^2ds-4\pi^2/P\to0\) by total turning.
+The arclength periods stay in a fixed compact positive interval. Inductively
+assume \(\kappa\) bounded in \(H^{m-1}\) and put \(X=\|\kappa_m\|_2\).
+All factors of order \(\le m-2\) are bounded in sup norm. The remaining
+one, \(g=\kappa_{m-1}\), satisfies \(\|g\|_\infty^2\le C(1+X)\) by integrating
+the derivative of \(g^2\) from a point of bounded value. It occurs at most
+\(\lfloor(2m+2)/m\rfloor\le4\) times; put up to two copies in \(L^2\).
+Thus \(X^2\le C_m(1+X)\) by (1). This proves bounds at every fixed order
+for the changing spectra. Interpolation gives smooth convergence of curvature
+to 1 in normalized arclength. Integrating the Frenet equations gives smooth
+convergence to the circle after motions, hence smooth radial graphs. Translate
+to set \(y_{\pm1}=0\): the differential in translation at the disk is the
+isomorphism \(a\mapsto a\cdot(\cos\theta,\sin\theta)\) onto the first harmonic,
+so the two scalar equations have a locally unique small solution.
+
+Write \(z\) for the competitor graph. Area gives
+\(\int z=\tfrac12\int(e^2 f^2-z^2)\). The difference perimeter minus area
+minus its disk value is
+\[
+ \tfrac12\int(z'^2-z^2)+O(\|z\|_{C^1}\|z\|_{H^1}^2)=O(e^2).
+\]
+The mean squared is \(O(e^4+\|z\|_2^4)\), and on modes \(|j|\ge2\) the
+quadratic form controls \(H^1\). Absorbing small terms yields
+\(\|z\|_{H^1}=O(e)\).
+
+\subsection{The discrepancy estimate}
+
+\begin{lemma}[Compactness at the discrepancy scale]\label{lem:compact}
+For each fixed integer \(K\ge1\), set \(d=z-ef\), \(\delta=\|d\|_{L^2(d\theta)}\).
+For all sufficiently large fixed \(m\), uniformly along the sequence,
+\[
+ \|d\|_{H^{m+2}}^2\le C_{m,K}(\delta^2+e^{K+1}\delta). \tag{4}
+\]
+If \(\delta\ge c e^K\) with \(c>0\), the errors \(d/\delta\) are precompact
+in \(C^\infty\). If \(\delta=o(e^K)\), then \(d=o(e^K)\) in each fixed smooth norm.
+\end{lemma}
+\begin{proof}
+Gradients use the fixed angular \(L^2\) pairing. In the \emph{tuple} of Taylor
+coefficients of \(\nabla H_m(ef)\) of degrees 0 through \(K\), the coefficient
+of degree \(j\) has frequencies at most \(10j\). Indeed at the disk the
+multilinear variation against one test direction is rotation invariant, hence
+all input frequencies sum to zero. These tuples, as \(m\) varies, lie in one
+finite-dimensional real space. Choose a finite basis among them. Above the
+largest basis index subtract the corresponding constant linear combination
+of lower heat functionals from \(H_m\) and multiply by the sign of \(c_m\).
+The resulting spectral \(G_m\) has \(\|\nabla G_m(ef)\|_2=O_{m,K}(e^{K+1})\)
+by smooth local dependence and integration by parts.
+
+For \(r=1+y,\ J=(r^2+r'^2)^{1/2}\),
+\(ds=Jd\theta,\ \kappa=(r^2+2r'^2-rr'')/J^3\). In \(\kappa_m\) the
+coefficient of \(y^{(m+2)}\) is \(-r/J^{m+3}\). Hence the top quadratic
+term of \(D^2G_m(y)[d,d]\) is
+\(2|c_m|\int r^2J^{-2m-5}|d^{(m+2)}|^2d\theta\). All other terms have at
+least one derivative order below \(m+2\), with bounded coefficients along
+the whole joining segment by \S~2.2. Cauchy's inequality and Fourier interpolation
+give a lower bound \(c\|d\|_{H^{m+2}}^2-C\|d\|_2^2\), uniformly there.
+Taylor's integral formula and \(G_m(z)=G_m(ef)\) give (4).
+
+Thus \(z=O(e)\) smoothly, by the initial rate and (4). If \(\delta\ge c e^K\),
+\(v_e=d/\delta\) is precompact in \(C^\infty\) by (4), with every limit of
+norm one. And \(\delta=o(e^K)\) upgrades to that same little-oh in every
+fixed smooth norm without division. This is stronger than compactness of a
+single isospectral class. No growth estimate as \(m\to\infty\) is required.
+
+\end{proof}
+\section{Which boundary jets are spectral?}
+
+\subsection{A frequency matrix acting on the right}
+
+Fix \(n\ge1\), any positive zero \(a\) of \(J_n\), and put \(x=a^2, q=2n\).
+The disk cluster has just the two modes \(+n,-n\) by Bourget--Siegel~\cite{Siegel}. Ordered
+eigenvalue monotonicity between disks of radii \(1\pm\|y\|_\infty\) identifies
+this cluster for sufficiently small \(y\), \emph{for this fixed zero}.
+Indeed the recurrence for the Bessel functions, starting with a zero and
+a nonzero adjacent value, expresses successive relative values as polynomials
+in the reciprocal argument of strictly increasing degrees. A common nonzero
+zero of two distinct nonnegative integral orders would thus be algebraic,
+contrary to Siegel's theorem.
+
+Pull back unitarily using the positive square root of the Jacobian of
+\((r,\theta)\mapsto(r+\chi(r)y(\theta),\theta)\), with \(\chi=0\) near zero
+and 1 near 1. This is orthogonal-group equivariant. The pulled-back operator
+on \(H^2\cap H^1_0\to L^2\) is real analytic on a small \(C^s\) ball, say
+\(s\ge4\), by its coefficient formulas. Neumann series on a fixed separating
+contour give an analytic orthogonal cluster projection \(P_y\) for real shapes.
+With \(P=P_0\), use the isometry
+\[
+ W_y=P_yP(PP_yP|_{\operatorname{ran}P})^{-1/2}.
+\]
+It respects complex conjugation and intertwines the actions on rotated or
+reflected problems. Use disk basis functions proportional, by the \emph{same}
+real factor, to \(e^{\pm in\theta}J_n(ar)/(aJ_n'(a))\), orthonormally.
+Let \(A_y\) be the pulled-back operator compressed by \(W_y\) in this basis.
+Define
+\[
+ M=I+D=A_y^{1/2}/a,\qquad B(y;x)=-D_{+,-}.
+\]
+The square root is the positive analytic one. Reality interchanges the basis
+vectors; Hermiticity then gives identical real diagonals. The positive
+\emph{frequency} gap is exactly \(2a|B|\). Only its modulus, not its phase,
+is asserted spectral. A different left factor on a boundary equation could
+not justify this assertion.
+
+Push the two transported vectors forward and divide out the common disk
+normalizing factor. As a row \(U\) of functions they solve
+\[
+ -\Delta U=a^2 U M^2,\qquad U|_{r=1+y}=0 . \tag{5}
+\]
+We use the following identity \emph{of shape Taylor jets}:
+\[
+ 0=\sum_{m\in\mathbb Z} e^{im\theta} C_m
+    \sum_{l\ge0} d_{|m|,l}\,[yI+(1+y)D]^l, \tag{6}
+\]
+where \(C_m\) is a row, \(N_n=aJ'_n(a)\), \(N_j=J_j(a)\) for \(j\ne n\), and
+\(d_{j,l}=a^l J_j^{(l)}(a)/(l! N_j)\). At zero the two resonant rows stacked
+give \(I\); all other rows vanish.
+
+Here is a justification which does not continue a global Fourier--Bessel
+series outside a perturbed domain. First use finitely many trigonometric
+directions and any finite Taylor order. On a fixed small interior circle of
+radius \(r_0\), take the \(m\)-th Fourier row of \(U\) and right multiply by
+\(N_{|m|}J_{|m|}(ar_0 M)^{-1}\); this defines \(C_m\). Choose \(r_0\) avoiding
+zeros at the base for every integer order. On fixed compact subdisks the
+radial ODE and regularity at the center give the row at radius \(r\) as
+\(C_m J_{|m|}(ar M)/N_{|m|}\), by diagonalizing the Hermitian matrix for each
+real shape. This uses no differentiable choice of its eigenvectors. For
+any fixed interior radius the identity holds near zero shape. Fixed-point
+Eulerian derivatives extend smoothly to the closed disk: the material
+derivatives of the pullback do so by differentiating the contour equation
+and elliptic regularity, and the chain rule for the inverse diffeomorphism
+expresses the Eulerian jets by those derivatives. Equivalently extend the
+material functions across the circle to a collar by a fixed smooth extension
+operator before taking the chain rule; the interior determines the resulting
+boundary jets. At each order only finitely many angular rows occur: for
+rotation by \(\alpha\) a matrix entry with indices \(j,k\) transforms by
+\(e^{-i(j-k)\alpha}\); the same holds for a coefficient row \(m\) and column
+\(k\). Thus a Taylor monomial must have sum of indices \(j-k\) or \(m-k\).
+This follows directly from equivariance of \(W_y\) and the interior circle
+formula. Consequently the differentiated interior identities pass to the
+boundary with all needed radial derivatives, and Taylor substitution at
+\(1+y\) gives (6). General smooth quadratic directions follow by density
+and continuity of the cluster derivatives. In the uses below the limiting
+directions are in fact trigonometric polynomials.
+
+\subsection{The quadratic calculation, including the moving root}
+
+Write \(Y=P_{\mathrm{ang}} y P_{\mathrm{ang}}\) for multiplication compressed to the two
+angular modes, so \(Y_{+,-}=y_q\), both diagonal entries \(y_0\). Subscripts
+in brackets indicate homogeneous degree. Since
+\(d_{n,0}=0,d_{n,1}=1,d_{n,2}=-1/2\), (6) gives
+\[
+ D_{[1]}=-Y,\qquad (C_m)_{[1],k}=-y_{m-k}\quad (m\ne\pm n).
+\]
+Let \(C\) be the first-order correction of the two stacked resonant rows.
+Its diagonals are the same real multiple of \(y_0\) and its off-diagonals
+the same real multiple of \(y_{\pm q}\), by rotation, reflection and reality.
+So \([C,Y]=0\). With \(\rho_j=aJ'_j(a)/J_j(a)\) on the complement and zero
+on the resonant modes, the second resonant equation is
+\[
+ 0=D_{[2]}+YC+CD_{[1]}+YD_{[1]}
+ -\tfrac12(P_{\mathrm{ang}} y^2 P_{\mathrm{ang}}+2YD_{[1]}+D_{[1]}^2)
+ -P_{\mathrm{ang}}y\rho yP_{\mathrm{ang}} .
+\]
+The matrix \(\rho\) uses absolute angular indices. Thus
+\[
+ B(y;x)=y_q-2y_0 y_q+
+ \sum_{j+k=q,\ jk\ne0}\left(-\tfrac12-\rho_{|n-j|}(x)\right)y_jy_k
+ +O_{n,a}(\|y\|_{C^s}^3). \tag{7}
+\]
+In particular there is a mean correction, including the contribution of
+\(D_{[1]}^2\); it also agrees with scaling the radius. This proves precisely
+the mean-free formula, \emph{not} equality of the whole boundary pencil with
+the measured half-gap.
+
+For \(z=ef+\delta v_e\), \(\delta=o(e)\), \(v_e\to v\) smoothly, the analytic
+Taylor formula for the \emph{difference}, not separate cubic errors, gives
+\[
+ B(z;x)-B(ef;x)=\delta[(v_e)_q+ e A_q(x)+o(e)], \tag{8}
+\]
+where
+\[
+ A_q=-2(f_0 v_q+f_q v_0)+2\sum_{j+k=q,\ jk\ne0}
+                 (-\tfrac12-\rho_{|n-j|}) f_jv_k . \tag{9}
+\]
+Indeed the residual after the first and mixed derivatives, divided by
+\(\delta\), is \(O(e^2+\delta)+O(e\|v_e-v\|_{C^s})\). The mean of \(v\)
+will vanish by area; for \(q>10\) the correction already vanishes.
+
+\subsection{The first possible off-diagonal term for every higher gap}
+
+Let \(q>10\), \(p_q=\lceil q/10\rceil\), \(R=10p_q-q\le8\). In the
+\((+n,-n)\) entry no monomial of lower degree is allowed by rotation. At
+degree \(p_q\) every step is positive, at least \(10-R\). In (6) a factor
+of positive degree in a resonant-to-resonant entry (of \(D\) or the resonant
+rows) has weight \(0,q,-q\). No nonempty proper subcollection of the steps
+has such weight. The only whole-degree possibility with no other positive
+degree factor is \(D_{[p_q],+,-}\) with coefficient one: the bare resonant
+row correction has multiplier \(d_{n,0}=0\). In the intermediate equations
+the same rule applies to any nonempty proper subset of the steps. Hence
+\emph{every frequency displacement and frame correction disappears except the
+unknown final off-diagonal itself}. This selection uses (5), not just the
+fixed-frequency Schur algorithm.
+
+Specifically, set \(F(z)=\sum_{d=0}^{R} f_{10-d}z^d\), \(a_{0,d}=1_{d=0}\).
+For \(1\le k\le p_q,0\le s\le R\), form
+\[
+ a_{k,s}=-\sum_{b=0}^{k-1}\sum_{d=0}^s a_{b,d}
+ d_{|-n+10b-d|,k-b}\,[z^{s-d}]F(z)^{k-b}. \tag{10}
+\]
+For \(0<k<p_q\) this is the eliminated nonresonant row, column \(-n\), at
+shift \(10k-s\), since its constant multiplier is 1. At the last slot the
+same equation instead solves for \(D\). Thus
+\[
+ B(ef;x)=e^{p_q}b_q(x)+O_{n,a}(e^{p_q+1}),\qquad b_q=-a_{p_q,R}. \tag{11}
+\]
+The last minus sign converts the displacement to the measured entry. The
+terms with \(k-b>1\) include several steps in a single Taylor evaluation;
+retaining only successive first derivatives would change the coefficient.
+
+For calculation, put \(R_1=0,\ R_{j+1}=x/(2(n+\sigma j)-R_j)\) with
+\(\sigma=-1\) inside (through \(j=n\) for the last ratio), \(+1\) outside.
+Then \(\rho_{n+\sigma j}=\sigma(R_j-(n+\sigma j))\) by the two Bessel ladder
+identities. In particular \(\rho_{n+1}=-(n+1)\), not \(n+1\). Negative angular
+orders are reflected first. For fixed mode \(m\), the normalized column
+coefficients, starting from \((1,\rho_m)\) or \((0,1)\), obey
+\[
+ (l+2)(l+1)d_{l+2}=-(l+1)(2l+1)d_{l+1}-(l^2+x-m^2)d_l-2x d_{l-1}-x d_{l-2}, \tag{12}
+\]
+with negative subscripts zero. This is the coefficient of \(z^l\) in
+\((1+z)^2u''+(1+z)u'+(x(1+z)^2-m^2)u=0\). All functions used are rational
+in \(x\). Identities obtained at every fixed positive radial zero are
+rational identities by infinitude (conjugation is on coefficients). It is
+never necessary for all clusters to be isolated at one common size of \(e\).
+
+\section{Finite support of a normalized error}
+
+\subsection{Windows and reduction}
+
+We include the visibility argument since knowing only the inclusion of
+singular support in the period set would not suffice. Disk periods of winding
+\(p\) and link count \(q\), allowing repetitions, are \(2q\sin(\pi p/q)\).
+For reduced winding \(p_*=\min(p,q-p)\) the period is at least \(4p_*\).
+At bounded lengths with unbounded counts the only positive limits are
+\(2\pi p_*\). For each \emph{fixed} \(q>10\), \(T_q=2q\sin(\pi/q)<2\pi\)
+is isolated and comes only from winding one and its reverse: the sequence
+is strictly increasing, by \(\sin u-u\cos u>0\) on \((0,\pi/2]\).
+For later use an integer length requires the rational algebraic integer
+\(2\sin(\pi p/q)\) to be 1 or 2. At \(4r\) the possibilities are the
+\(r\)-fold diameter, and for \(3\mid r\) the \(2r/3\)-fold hexagon. At 6
+there is just the hexagon with both orientations.
+
+Take small closed windows avoiding all other disk lengths and perimeter
+multiples. In a sufficiently small smooth neighborhood, only configurations
+close to these disk branches occur. Indeed along a contradicting sequence,
+bounded link counts with a nonshrinking link pass by non-grazing continuity
+to a disk polygon. For unbounded counts such a link would force arbitrarily
+many successive links to converge to the same positive chord length, which
+is impossible. If all links shrink, their short boundary increments have
+coherent sign since reflection preserves the tangential component. Chord
+over short arc tends uniformly to one, so a positive limiting length is a
+perimeter multiple. Pure gliding has those periods as well. Here curvature
+is positive and uniformly near 1; a tangent generalized ray glides, and
+there is no finite accumulation of transverse hits for a fixed such smooth
+curve (successive small arc steps \(h_j\) satisfy
+\(h_{j+1}=h_j+O(h_j^2)\) by the chord angle expansion \(\kappa h/2+O(h^2)\),
+which precludes summability).
+
+Put \(\theta_j=u+2\pi pj/q+z_j\), \(\sum z_j=0\), and eliminate the \(z_j\)
+by stationarity of the cyclic polygon perimeter. At the disk the Hessian is
+\(-\frac12\sin(\pi p/q)\sum(\Delta z_j)^2\), negative definite on this
+subspace. The implicit function theorem gives a unique nearby solution
+uniformly in the mean angle. The reduced action has the critical values of
+the nearby periodic polygons. Shifting by the primitive link count fixes
+the solution by uniqueness, so a near-repeat is an actual repeat. For winding
+one the reduced action \(S_q(y,u)\) is \(2\pi/q\)-periodic in \(u\) by cyclic
+relabeling; reversal gives the same values. The same Hessian with both ends
+fixed is negative definite in all intermediate vertices. This gives a second
+reduction, with start and end arclengths \(u,v\), length \(S(u,v)\) and
+diagonal \(F(u)=S(u,u)\). Its critical values describe the same orbits.
+\emph{We only use cyclic periodicity for the mean-angle reduction.}
+
+\subsection{Spectral visibility in a single-count window}
+
+Use propagation for the smooth Dirichlet wave equation~\cite{MS,GM}:
+away from time zero propagation is along generalized rays, with the usual
+transverse reflection parametrix off glancing. On restricting the two boundary
+variables to the diagonal and integrating, only equal incoming and outgoing
+tangential covectors can contribute, hence only periodic configurations.
+This is the wavefront restriction/pushforward rule with time frequency
+nonzero; it can equally be applied to the normal traces of the Dirichlet
+sine kernel. The windows above exclude all periodic glancing contributions.
+We give the local calculation on the transverse patches, in particular the
+relative phases, rather than assuming a noncancellation theorem.
+
+Let \(h=x\cdot\nu>0\) for an interior origin, \(\nu\) outward. For positive
+time the retarded Dirichlet-to-Neumann response is
+\(-\sum_j\sin(t\lambda_j)\partial_\nu u_j\otimes\partial_\nu u_j/\lambda_j\)
+by Green's identity in an orthonormal real eigenbasis of frequencies
+\(\lambda_j\). Rellich's identity \(\int h|\partial_\nu u_j|^2=2\lambda_j^2\)
+(commute the Laplacian with \(x\cdot\partial_x\)) gives the spectral weighted
+trace \(G(t)=-2\sum_j\lambda_j\sin(t\lambda_j)\). Time testing off zero makes
+the series smooth in space. Set
+\(Z(k)=k^{-1}\int e^{ikt}\chi(t)G(t)\,dt\) for a smooth cutoff in the window.
+
+Write \(x(s)\) for the arclength parametrization and \(\omega(\alpha)\) for
+the unit vector of angle \(\alpha\). Restrict the kernel
+\[
+ E_\pm(s,\alpha;k)=(k/2\pi)^{1/2}\exp(ikx(s)\cdot\omega(\alpha))
+\]
+to the inward (minus) and outward (plus) patches respectively. The mixed phase determinants in absolute
+value are \(\gamma=|\nu\cdot\omega|>0\). Put
+\[
+ B=E_{+,\mathrm{target}} E_{-,\mathrm{source}}^{-1},\quad
+ T=-B,\qquad Q_\pm=(\partial_\nu E_\pm)E_\pm^{-1} . \tag{13}
+\]
+Only in the propagation argument does \(B\) denote a flight. The inverses
+are two-sided microlocal parametrices. The full construction and its
+trace identity are given in Lemma~\ref{lem:return}; its proof uses only
+transversality for the flight formula, independently of any spectral
+matching. In particular the \(q\)-flight response on our patches is
+\((Q_--Q_+)T^q\), with consecutive patch indices implicit.
+
+For one link of length \(\ell\), angular stationary phase has second derivative
+\(-\ell\) in either orientation; the principal inverse weight at the source
+is \(\gamma_u\). The flight kernel therefore has phase \(k\ell-\pi/4\),
+factor \((k/2\pi)^{1/2}\) and leading weight \(\gamma_u/\sqrt\ell\).
+The twist \(b=\ell_{uv}=\gamma_u\gamma_v/\ell>0\). Eliminating the
+\(q-1\) intermediate vertices with negative Hessian \(H\) gives
+\(S_{uv}=\prod b/|\det H|>0\) by successive tridiagonal Schur complements.
+The normal weights telescope at the reflections and
+\((Q_--Q_+)/k\) has symbol \(-2i\gamma_{\mathrm{out}}\). Time localization
+multiplies the principal symbol by \(\chi(F)\) (Taylor expand the frequency
+convolution); each derivative of the cutoff costs a lower order here. Thus
+in a window with just one link count, summing orientations/branches,
+\[
+ Z(k)=\frac{-2i(-1)^q e^{-i\pi(2q-1)/4}}{\sqrt{2\pi}}\sqrt{k}
+ \sum\int e^{ikF(u)}\chi(F(u)) h(u)
+      \sqrt{\gamma_{\mathrm{in}}\gamma_{\mathrm{out}} S_{uv}}\,du+O(k^{-1/2}). \tag{14}
+\]
+Only nondegenerate transverse variables were eliminated. A partition on
+the patches can be taken nonnegative with sum one near periodic starts.
+Remainders here are for each fixed domain. No shape derivative of a wave
+remainder will be taken.
+
+For \(\chi\ge0\) the sum is the Fourier transform of a positive measure.
+If \(G\) were smooth near a critical value, choose \(\chi=1\) there with
+support in the smooth interval. Then this transform is \(O((1+|k|)^{-1})\)
+by (14) and reality. Such a measure assigns an interval of radius \(a\)
+mass \(O(a\log(2/a))\): majorize by a translated rescaled smooth bump and
+integrate \(C a |\widehat\psi(a k)|/(1+|k|)\). But a critical point alone
+gives mass \(\gtrsim a^{1/2}\) by the quadratic upper bound on displacement
+and positivity. This contradiction proves visibility, even for a flat
+critical point. Conversely, off the compact set of critical values there
+is no periodic wavefront. In these windows the two period sets therefore
+agree for an isospectral pair.
+
+\subsection{Trap both extrema}
+\begin{lemma}[Fourier support of a limiting error]\label{lem:support}
+If \(\delta\ge c e^K\) and \(v_e=(z-ef)/\delta\to v\) smoothly, then \(v_j=0\)
+for \(|j|>10K\).
+\end{lemma}
+\begin{proof}
+Suppose \(\delta\ge c e^K\) and \(v_e\to v\) smoothly as in \S~2.3. Fix one
+integer \(q>10K\). In \(S_q(ef,u)\) the coefficient of order \(j\) has
+frequencies at most \(10j\) by rotation equivariance of the finite polygon
+reduction, and only multiples of \(q\). Thus through order \(K\) it is
+constant in \(u\). All reference periods in the window lie in an interval
+of size \(O_q(e^{K+1})\). Both competing extrema are periods and are visible
+by \S~4.2. Consequently the entire competing action lies there too. Dividing
+the action difference by \(\delta\) and using the reflection implicit function
+theorem gives
+\[
+ 0=DS_q(0)[v](u)=2\sin(\pi/q)\sum_{j=0}^{q-1}v(u+2\pi j/q).
+\]
+This derivative follows by differentiating each chord at fixed endpoints;
+the stationary transverse correction gives zero. It kills every multiple
+of \(q\). The same limit works for each fixed \(q>10K\). We have proved
+\[
+                  v_j=0\quad (|j|>10K). \tag{15}
+\]
+\end{proof}
+
+\section{Leading alignment and low modes}
+
+Pass to a smooth subsequential limit \(z/e\to g\), possible by \S~2. If the
+limit differs from \(f\), (15) with \(K=1\) applies to the normalized
+difference. In either case \(g\) is supported through ten, with zero mean
+by area and zero first harmonic. To each \(H_m\) and to perimeter add a
+multiple of area killing its first derivative at zero (rotation invariance).
+At the circle their Hessians are constant-coefficient quadratic forms in
+the variation and its derivatives, hence have real polynomial multipliers
+in \(j^2\), of exact degrees \(m+2\) by (1) and 1 for perimeter. They vanish
+at \(j^2=1\) by translation invariance and vanishing first derivative. Thus
+degrees 1 through 9 span all polynomials of degree at most 9 vanishing at 1.
+Comparing second-order terms and interpolating on \(2^2,\ldots,10^2\) gives
+\(|g_j|=|f_j|\). Similarly for a later discrepancy \(\delta=o(e)\), division
+of the differences by \(e\delta\) gives
+\[
+ v_0=0\quad\text{(by area)},\qquad
+ \operatorname{Re}(\overline{f_j}v_j)=0\quad(2\le j\le10). \tag{16}
+\]
+Indeed the cross Hessian sees no higher frequencies of \(v\).
+
+For each low gap \(q=2n\), use the \emph{difference} of \(|B|^2\) at two
+radial indices of that same \(n\). The term \(|y_q|^2\) cancels exactly,
+as do index-independent cubic terms. The first remaining homogeneous term
+is the difference of
+\[
+ -2\operatorname{Re}\left(\overline{y_q}
+           \sum_{j+k=q,\ jk\ne0}\rho_{|n-j|}y_j y_k\right). \tag{17}
+\]
+Divide by \(e^3\) in the leading comparison. In the linearized comparison
+divide the difference between shapes by \(e^2\delta\): the derivative of
+the analytic fourth-order remainder is \(O(e^3)\) along the segment. We
+obtain equality of (17) modulo constants in \(x\), respectively vanishing of
+its derivative modulo constants. No second term in a competitor family is
+postulated.
+
+Here are the precise channel ranks. An internal unordered pair is
+\(j,q-j\), \(2\le j\le n\), and an external one is \(-j,q+j\), \(j\ge2\).
+The multipliers are \(\rho_{n-j},\rho_{n+j}\), respectively, with known
+nonzero multiplicities. In the following table include 1 and \emph{omit internal
+\(j=2\)}; its coefficient will already be known when used.
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+\(n\)&Internal indices&External indices&Rank including 1\\
+\midrule
+1&none&2--9&9\\
+2&none&2--7&7\\
+3&3&2--5&6\\
+4&3,4&2--3&5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These rational ranks are checked by regular-node evaluation in the script.
+The last external index allows a possible mode 11 in the linearized problem.
+The internal 2 and external 2 multipliers are both affine in \(x\); it would
+be incorrect to assert independence of all channels at once.
+
+Assume the nine profile coefficients are nonzero. Rotate each profile so
+mode 2 is positive and write their phases as \(\phi_j\), \(\phi_2=0\), using
+the notation for the target. Put \(\beta_j=\phi_2+\phi_j-\phi_{j+2}\),
+\(2\le j\le8\). The first row determines \(\cos\beta_j\). For \(n=2\)
+the internal pair \(2,2\) is known from \(\beta_2\). The second row then
+gives \(\cos(\beta_j+\beta_{j+2}-\beta_2)\) for \(2\le j\le6\). For each
+of the triples \((4,6,2),(6,8,2),(3,5,2),(5,7,2)\), exclude accidental
+equalities of that cosine after noncommon sign changes. These are proper
+trigonometric equations since the seven \(\beta\)'s are independent phase
+coordinates together with \(\phi_3\). The connected triples force one common
+sign, removable by reflection. Thus all even phases and all differences
+among odd phases are known. At \(n=3,4\) the omitted internal 2 is now known.
+Internal 3 gives
+\[
+          \cos(2\phi_3-\phi_6),\qquad \cos(\phi_3+\phi_5-\phi_8).
+\]
+Their argument difference \(\beta_3-\beta_6\) is assumed nonzero modulo
+\(\pi\). They determine \(2\phi_3\) modulo \(2\pi\); the last ambiguity is
+rotation by \(\pi\). Hence after motions \(z=ef+o(e)\) smoothly. More
+explicitly fix mode 2 positive also on each actual competitor, and among
+the finite remaining choices choose one minimizing the \(L^2\) distance
+to \(ef\). Compactness and the subsequence argument give this conclusion
+for the selected representatives.
+
+We record the linearization. If the only possible extra mode is 11, the
+last external indices for \(n=1,2\) give successively
+\[
+ \operatorname{Re}(\overline{f_2 f_9}v_{11})=
+ \operatorname{Re}(\overline{f_4 f_7}v_{11})=0.
+\]
+In using the second row, the derivative of the internal \(2,2\) term is
+already zero by the first row. Assume \(f_2f_9,f_4 f_7\) are not real
+collinear. This kills mode 11. By (16) write \(v_j=i t_j f_j\), \(t_j\)
+real, \(t_2=0\) by gauge. Assuming \(\sin\beta_j\ne0\), the first row
+gives \(t_{j+2}=t_j\): only a common odd phase remains. The two final
+cosines kill it since their sines cannot both vanish. This proves the
+linearized low-mode assertion also when mode 11 was absent.
+
+\section{From leading to finite-order alignment}
+
+Fix \(K=460\) for the rest of the proof.
+Write \(H_j=-1/2-\rho_{n-j}\) for internal \(j\le n\) (distinct from the
+heat notation), and \(b_q=R_q+iI_q\), real and imaginary coefficient parts.
+The tests, over the real constants as rational functions of \(x\), are:
+
+\begin{itemize}
+\item For \(q=12,14,16,18\): \(1,R_q,I_q\) independent.
+\item T1. For \(q=10p+r,\ 2\le p\le K,\ r=2,4,6,8\), independence of
+  \[1,H_9,H_9^2,R_q,I_q,H_9R_q,H_9I_q.\]
+\item T2. For \(q=10p+8,\ 2\le p\le K\), setting \(F=f_8 f_{10}^p\), independence of
+  \[R_q,I_q,H_9R_q,H_9I_q,H_8\operatorname{Im}(\overline F b_q),H_7R_q,H_7I_q.\]
+\end{itemize}
+Their genericity is certified in Section~10. For all the high tests \(H_9\)
+is nonconstant: the derivative of \(R_9\) at zero is \(1/(2(n-8))\)
+by the inner continued fraction in Section~3.3.
+
+\begin{proposition}[Finite-order alignment]\label{prop:align}
+Assume the phase and rank conditions of Sections~5 and 6. For any sequence
+of smooth strictly convex isospectral competitors at amplitudes decreasing
+to zero, the representatives selected in Section~5 satisfy
+\(z-ef=o(e^K)\) in every fixed smooth norm.
+\end{proposition}
+\begin{proof}
+Suppose this fails. By Lemma~\ref{lem:compact} the \(L^2\) assertion must
+fail. There are therefore \(c>0\), amplitudes \(e_\nu\downarrow0\), and
+competitors \(z_\nu\) with
+\[
+ \delta_\nu=\|z_\nu-e_\nu f\|_2\ge c e_\nu^K,\qquad
+ \delta_\nu/e_\nu\longrightarrow0,
+\]
+where the second assertion follows from the leading alignment. Passing to
+one subsequence, \((z_\nu-e_\nu f)/\delta_\nu\to v\) smoothly, with
+\(\|v\|_2=1\). Discard the subscript \(\nu\). This single limit satisfies
+(15) and (16); there is no assumption of a differentiable competitor
+curve. Extract limits in
+\([0,\infty]\) of the finitely many scale ratios needed below. At each
+even \(10<q\le10K\) put \(\lambda_e=\delta/e^{p_q}\). If \(\lambda_e\to\infty\),
+the bound \(|B(z)-B(ef)|\le2|B(ef)|\) in (8) forces \(v_q=0\). Otherwise
+subtract the squared moduli, divide by \(\delta e^{p_q}\), and pass to the
+limit at each fixed zero:
+\[
+ 2\operatorname{Re}(\overline{b_q}v_q)+\lambda |v_q|^2=0. \tag{18}
+\]
+Independence of \(1,R_q,I_q\) kills all even nonmultiples of ten above ten.
+
+At \(q=10p\), \(p\ge2\), \(b_q=f_{10}^p B_p(x)\) with \(B_p\) real and
+nonconstant. In fact the continued fraction starting at \(R_1=0\) has
+positive linear growth at infinity at even distances, and nonpositive
+finite limit at odd distances: induction gives a positive denominator
+limit for each new linear step. Every interior single-step landing has
+distance \(\min(10b,10p-10b)\) even. Thus the all-singleton path has exact
+degree at infinity \(p-1\). By (12) a grouped evaluation of size \(l\) has
+degree at most \(\lceil l/2\rceil\) on nonresonant columns and
+\(\lfloor(l-1)/2\rfloor\) on the initial resonant column. Any group of size
+at least two therefore strictly lowers the total bound. It follows from
+(18) that
+\[
+      v_{10p}=i\xi_p f_{10}^p,\quad \xi_p\in\mathbb R,\qquad
+      \xi_p=0\ \text{unless }\delta/e^p\to0 . \tag{19}
+\]
+
+Assume a highest nonempty block \(10(p-1)<j\le m=10p\), \(p\ge2\).
+For \(q=m+8,m+6,m+4,m+2\), \(v_q=0\). Put \(Z_e=(v_e)_q/e\),
+\(\gamma_e=\delta/e^p\), \(W_e(x)=Z_e+A_q(x)+o_x(1)\) from (8). The exact
+equation (taking the errors to be the actual remainders) is
+\[
+ 2\operatorname{Re}((\overline b_q+O_x(e))W_e)+\gamma_e|W_e|^2=0. \tag{20}
+\]
+If \(\gamma_e\) stays away from zero then \(\gamma_e|W_e|\le2|b_q+O_x(e)|\),
+so \(Z_e\) is bounded, and \(W_e\to0\) when \(\gamma_e\to\infty\).
+If \(\gamma_e\to0\) and \(|Z_e|\to\infty\) along a subsequence, subtract
+(20) at two fixed zeros and divide by \(|Z_e|\). The quadratic difference
+after division is \(O(\gamma_e)\) since the \(|Z_e|^2\) terms cancel.
+Taking a limiting unit direction gives a constant real projection of \(b_q\)
+at all zeros, impossible by T1. Thus we may always take \(Z_e\to Z\) finite.
+
+At \(q=m+8\), (9) gives exactly
+\[
+ A_q/2=i\xi_p f_8 f_{10}^p H_8+ f_9 v_{m-1}H_9.
+\]
+When \(\gamma=0\), (20) is linear in \(Z,\xi_p,f_9v_{m-1}\), and T2 kills
+them. When \(0<\gamma<\infty\), \(\xi_p=0\) by (19), and T1 separates the
+quadratic part (in \(1,H_9,H_9^2\)) and the linear projections, killing
+\(v_{m-1}\). When \(\gamma=\infty\), use \(Z+A_q=0\) and nonconstancy of
+\(H_9\). For the next three gaps the only remaining term in \(A_q/2\) is
+\(f_9v_{q-9}H_9\) in turn: indices above \(m\) are absent, the even ones
+vanish, and the larger odd ones have just been removed. T1 (or nonconstancy
+for infinite scale) kills \(v_{m-3},v_{m-5},v_{m-7}\).
+
+Only \(v_{m-9}\) remains in this block. For \(p\ge3\), necessarily
+\(\delta/e^{p-1}\to0\), since otherwise on a subsequence (15) at \(K=p-1\)
+contradicts the choice of block. Use \(q=m-2=10(p-1)+8\), with \(p-1\) in
+place of \(p\) in (20), a zero scale limit, and
+\[
+ A_q/2=f_7v_{m-9}H_7+i\xi_{p-1} f_8 f_{10}^{p-1}H_8+f_9v_{m-11}H_9 .
+\]
+Indeed \(m-12>10\) is an even nonmultiple, and every larger omitted
+index was eliminated. T2 forces \(v_{m-9}=0\), a contradiction. At \(p=2\)
+the last index is 11, dealt with in \S~5. In all cases the linearized low
+argument forces \(v=0\), impossible. Applying (4) now gives
+\[
+        \boxed{\|z-ef\|_{C^j}=o(e^{460})\quad\text{for every fixed }j.} \tag{21}
+\]
+This proves the preliminary alignment for independently chosen competitors.
+\end{proof}
+
+\section{Matching a physical diameter and its complete return traces}
+
+\subsection{Isolation in both domains}
+
+Write \(A(\theta)=f(\theta)+f(\theta+\pi)\) and
+\(B_6(\theta)=\sum_{j=0}^5 f(\theta+j\pi/3)\). The mean-angle actions for
+the primitive diameter and hexagon are
+\[
+ 4+2eA+O(e^2),\qquad 6+e B_6+O(e^2)
+\]
+in every fixed smooth norm, by the chord variation in \S~4.3. The expansions
+hold on \emph{both} sides by (21). Take \(A\) Morse on the circle modulo \(\pi\)
+with distinct critical values, and select its minimum \(u_*\). In particular
+\(B_6\) is the sum of three translates of \(A\) and is strictly greater than
+\(3A(u_*)\) everywhere. By \S~4.1 there are only the diameter branches near 4.
+After dividing the derivative of the reduced action by \(e\), the Morse
+implicit function theorem identifies a unique nearby branch on each side,
+with no other critical values in the same sufficiently small order-\(e\)
+window about \(4+2eA(u_*)\). By (14) its physical primitive period \(\tau=2L\)
+agrees exactly. At each \(r\tau,1\le r\le6\), the repeat classification in
+\S~4.1 and separation from the primitive hexagon time \(3\tau/2\) give common
+isolating neighborhoods. Indeed for \(3\mid r\) a competing hexagon would
+have to have primitive length \(3\tau/2=6+3eA(u_*)+O(e^2)\), excluded by
+the uniform strict inequality for \(B_6\). The argument uses (21) to
+establish isolation, not the inverse theorem to obtain (21).
+
+For the fixed-start reduction, the generating equations are
+\(\eta=-S_u,\eta'=S_v\). Their differential has determinant 1 and trace
+\(-(S_{uu}+S_{vv})/S_{uv}\) at a periodic point. Thus
+\(F''=S_{uv}\det(I-P)\) for the return derivative \(P\). At the disk
+\(S_{uv}=1/4\) for the two-link path and the first variation of this diagonal
+phase is also \(2A\). Hence
+\(\Delta=\det(I-P)=8eA''(u_*)+O(e^2)>0\). For each fixed \(r\),
+\(\Delta_r=\det(I-P^r)=r^2\Delta+O_r(\Delta^2)\) by Cayley--Hamilton.
+In particular these iterates are nondegenerate, and we can exclude
+resonances up to 36. At the primitive time, stationary phase in (14) gives
+the same nonzero universal factor times
+\((\tau/2)e^{i\pi\operatorname{sgn}\Delta/4}/\sqrt{|\Delta|}\) on each side:
+normal incidence makes the sum of the two support values equal to the
+one-link length. Thus \(\Delta\) agrees exactly too.
+
+In aligned coordinates the derivative of the diameter action differs by
+\(o(e^K)\) in \(C^1\), and the reference Hessian has magnitude at least
+\(c e\) on a fixed small angular neighborhood. The directions differ by
+\(o(e^{K-1})\). Transverse elimination, endpoint coordinates and a common
+choice of tangent sign then give Cartesian endpoint jets through 22 differing
+by \(o(e^{K-1})\). For the highest jet one can compare first at fixed angle
+using (21), then move on the smooth reference with bounded derivative of
+that jet. Normalize the equal link lengths to 2 by the same dilation when
+needed.
+
+\subsection{The full localized return}
+The next identity concerns a complete asymptotic symbol. In particular it
+does not follow by differentiating or improving the error estimate in (14).
+
+\begin{lemma}[Full-symbol localized return]\label{lem:return}
+Let a smooth planar Dirichlet billiard have a transverse two-link orbit
+of primitive length \(\tau\). Suppose that in an open positive-time window
+the only periodic generalized rays are this orbit traversed \(r\) times,
+with \(\det(I-P^r)\ne0\). Let \(\chi\in C_c^\infty\) be supported there
+and equal to one near \(r\tau\). On boundary functions use arclength \(ds\),
+outward derivative \(\partial_\nu\), position \(x(s)\), and
+\(h=x\cdot\nu\). Write \(\Lambda(t)\) for the causal map from boundary values
+to exterior-normal derivatives of the interior wave with zero past. Set
+\[
+ G(t)=\Tr_{ds}(h\Lambda(t)),\quad
+ \widehat g(k)=\int e^{ikt}g(t)\,dt,\quad
+ g(t)=\frac1{2\pi}\int e^{-ikt}\widehat g(k)\,dk,\quad
+ Z(k)=k^{-1}\widehat{\chi G}(k).
+\]
+The trace is taken as a distribution off zero. For \(k>0\) let
+\(E_\pm\) have kernel \((k/2\pi)^{1/2}\exp(ikx(s)\cdot\omega(\alpha))\)
+on angular functions with measure \(d\alpha\), where
+\(\omega=(\cos\alpha,\sin\alpha)\), on the respective patches
+\(\pm\nu\cdot\omega>0\). Use (13) with full microlocal inverses.
+Let \(M_{\mathrm{fwd}}\) be the product of the two consecutive signed
+flights \(T\), based at either endpoint. Then as \(k\to+\infty\),
+\[
+ Z(k)\sim-\frac1r\partial_k\Tr_{\mathrm{loc}}M_{\mathrm{fwd}}^r . \tag{22}
+\]
+Here the local trace is the stationary expansion of the diagonal integral,
+with all auxiliary symbols equal to the identity near the specified cycle.
+More generally, without isolation or nondegeneracy, the local response
+of any prescribed transverse chain of \(q\ge1\) flights before time
+localization is \((Q_--Q_+)T^q\) modulo smoothing on that chain.
+\end{lemma}
+
+\begin{proof}
+Green's formula against Dirichlet eigenfunctions gives the kernel of
+\(\Lambda\) off time zero used in Section~4.2. Thus Rellich's identity
+makes \(G\) spectral; we do not know the boundary response itself from
+the spectrum. The wavefront trace rule applies off time zero because the
+temporal covector is nonzero. Near the orbit we can use compactly supported
+cutoffs in successive transverse charts and a high positive frequency cutoff.
+The other frequency cone is rapidly decreasing after time testing at
+\(k\to+\infty\).
+
+\paragraph{Synthesis and reflection.}
+The mixed Hessian of the restriction phase has absolute value
+\(|x'(s)\cdot\omega'(\alpha)|=|\nu(s)\cdot\omega(\alpha)|\ne0\).
+In the calculus of canonical graphs \cite{Hormander} the inverse maps
+\(ds\) back to \(d\alpha\): compose first with the adjoint for these
+densities, then invert the elliptic pseudodifferential factor, including
+all its negative orders. Both inverse identities hold modulo
+\(O(k^{-\infty})\) with symbol derivatives on smaller patches. In
+particular the adjoint alone is not the inverse. At a source patch apply
+\(E_-^{-1}\) to the time Fourier transform of the assigned inward trace,
+replace \(x(s)\) in the plane waves by the interior variable, and synthesize
+with \(e^{-ikt}\,dk/(2\pi)\). This solves the wave equation there, with
+the assigned trace and the inward normal root. The stationary relation
+between two sections is
+\[
+ (x_{\rm tar}-x_{\rm src})\cdot\omega'=0,\qquad
+ t_{\rm tar}-t_{\rm src}=(x_{\rm tar}-x_{\rm src})\cdot\omega>0.
+\]
+Consequently restricting at the next hit gives exactly
+\(B=E_{+,\rm tar}E_{-,\rm src}^{-1}\) on the forward branch. Normal
+differentiation is done before restricting. The transverse Cauchy
+parametrix is unique there modulo smoothing: a solution with one normal
+root and zero trace has zero symbol by ellipticity of that restriction,
+and the interior solution propagates uniquely to the next section.
+Propagation \cite{MS,GM} rules out contributions to the localized trace
+from outside the periodic charts under the isolation hypothesis.
+
+The Dirichlet sum of outgoing and newly inward traces vanishes to all
+orders after the launch. Thus each new inward trace is \(-B\) times the
+preceding one. At the last boundary the two normal terms add to
+\[
+ Q_-T^q+Q_+BT^{q-1}=(Q_--Q_+)T^q.
+\]
+This is a finite construction along the chain. It invokes no inverse
+of a global boundary problem at a real eigenfrequency.
+
+\paragraph{Time cutoffs and cyclic traces.}
+Before the remaining stationary integrations use homogeneous phase
+variables, so an integrand has the form \(e^{ik\Psi}a(k)\), with smooth
+parameters suppressed and \(a\) a classical symbol (including powers from
+changes of variables). Multiplication by \(\chi\) gives the convolution
+\[
+ e^{ik\Psi}\frac1{2\pi}\int \widehat\chi(\sigma)e^{-i\sigma\Psi}
+           a(k-\sigma)\,d\sigma
+ \sim e^{ik\Psi}\sum_{j\ge0}\frac{(-i)^j}{j!}
+     \chi^{(j)}(\Psi)\partial_k^j a(k).
+\]
+Indeed the tail \(|\sigma|>k/2\) is negligible by rapid decay and polynomial
+bounds, and symbol Taylor remainders on its complement lose one order per
+derivative. The formula also holds for the parameter jets of the amplitude.
+At the stationary cycle \(\Psi=r\tau\); on a whole neighborhood the zeroth
+factor is one and every positive derivative vanishes. Farther away either
+the cutoff excludes the time or integration by parts in a nonstationary
+variable gives rapid decay. Thus time localization changes no coefficient.
+
+Likewise each spatial and cotangent cutoff is the identity microlocally on
+a neighborhood, not merely one in principal symbol at a point. Derivatives
+or commutators supported on its edges miss the stationary cycle. With
+these cutoffs, a cyclic permutation is a relabeling of the integrated
+kernel variables and their densities. This is valid for the full expansion:
+one can first localize all Fourier variables compactly at fixed \(k\),
+cycle the smooth kernels, then discard nonstationary terms. In particular
+moving a differential operator this way does not transpose a derivative
+against an isolated amplitude.
+
+\paragraph{The Euler derivative.}
+Acting on the actual plane kernels near the cycle gives
+\[
+ k\partial_k E_\pm=(\tfrac12+\mathcal D_\pm)E_\pm,\qquad
+ \mathcal D_\pm=hQ_\pm+(x\cdot x')\partial_s.
+\]
+Indeed \(x\cdot\nabla_x\) splits into precisely these normal and tangential
+terms. Differentiating the two-sided inverse cancels the halves, so
+\(k\partial_kT=\mathcal D_+T-T\mathcal D_-\), with the plus operator at
+the target and the minus at the source. On the direct sum of the two
+patches \(T\) is off diagonal. Write \(\Tr_{\rm cyc}\) for the sum over
+the two diagonal blocks. The product rule and cyclicity give
+\[
+ \begin{aligned}
+ k\partial_k\Tr_{\rm cyc}T^{2r}
+ &\sim 2r\Tr_{\rm cyc}(\mathcal D_+-\mathcal D_-)T^{2r}\\
+ &=2r\Tr_{\rm cyc} h(Q_+-Q_-)T^{2r}\sim-2rkZ(k).
+ \end{aligned}
+\]
+The tangential operators cancel before taking any principal symbol. The
+two blocks have equal trace by cycling one flight, so the left side is
+\(2k\partial_k\Tr_{\rm loc}M_{\rm fwd}^r\), proving (22).
+\end{proof}
+
+On an expansion with carrier \(e^{ikr\tau}\), differentiation has nonzero
+diagonal \(ir\tau\) on successive coefficients. Consequently the common
+spectrum and the isolation in Section~7.1 give equality of every local
+return trace coefficient for \(1\le r\le6\). The same conclusion holds
+after a common dilation, since this rescales both frequency lists equally.
+
+\subsection{Conversion to the cap model}
+
+Use the same transverse coordinate at the two endpoints, writing the germs
+\(y=u_1(x),\ y=L-u_2(x)\), \(u_i=\sum_{m\ge2}u_{i,m}x^m\) (ordinary coefficients).
+From now on \(t=k^{-1/2}, X=x/t, P=-i\partial_X\), and \(b_i=u_{i,2}\).
+Let \(S_i^\sigma\) be raw plane restrictions with sign relative to the inward
+axis and \(F=\exp(ikL\sqrt{1-t^2P^2})\). Changing the angular variable to
+transverse Fourier data cancels its inverse Jacobian within each flight.
+Explicitly, for \(\widehat a(p)=\int e^{-ipX}a(X)\,dX\),
+\[
+ S_i^\sigma a(X)=\frac1{2\pi}\int
+ e^{iXp+i\sigma u_i(tX)\sqrt{1-t^2p^2}/t^2}\widehat a(p)\,dp
+\]
+microlocally near the ray. In the trace, replacing arclength by the graph
+coordinate conjugates an operator by the same change at its two ends: the
+Jacobian at each vertex occurs once with its inverse. Equivalently the
+change of half-density is a similarity on each diagonal block. Inward
+is now plus, so the forward product is
+\[
+ S_1^- F (S_2^+)^{-1} S_2^- F (S_1^+)^{-1} .
+\]
+Conjugation on transverse functions interchanges signs and sends \(F\) to
+\(F^{-1}\) since the longitudinal multiplier is even. Cycle the conjugated
+trace, for every power, to get the trace of powers of
+\(F^{-1}\Phi_2^{\mathrm{raw}} F^{-1}\Phi_1^{\mathrm{raw}}\), where
+\(\Phi_i^{\mathrm{raw}}=(S_i^-)^{-1}S_i^+\). This is not inversion of a trace.
+
+Write \(G_i=e^{ib_iX^2}, E_i^\sigma=S_i^\sigma G_i^{-\sigma}\), and
+\(g_i=u_i(tX)/t^2,\ q_{i,\sigma}=\sqrt{1-t^2(P-2\sigma b_iX)^2}\).
+Expanding the restrictions on Fourier modes \emph{with multiplications on the
+left} gives
+\[
+ \begin{aligned}
+ E_i^\sigma&=e^{i\sigma(g_i-b_iX^2)}
+ \sum_{l\ge0}\frac{(i\sigma)^l}{l!}g_i^l(q_{i,\sigma}-1)^l,\\
+ \Phi_i&=(E_i^-)^{-1}E_i^+,\qquad \Phi_i^{\rm raw}=G_i\Phi_i G_i.
+ \end{aligned}\tag{23}
+\]
+Removing the length phase, \(G_j F^{-1}G_i\) is its quadratic metaplectic
+factor times the correction
+\[
+ D_i=\exp\left(iL\sum_{l\ge2}\nu_l t^{2l-2}(P+2b_iX)^{2l}\right),\qquad
+ 1-\sqrt{1-v}=\sum_{l\ge1}\nu_l v^l. \tag{24}
+\]
+Indeed \(G_i^{-1}P G_i=P+2b_i X\). The quadratic map is the product of two
+shears and backward free flight:
+\[
+ A_{ij}=\begin{pmatrix}a_i&-L\\(1-a_i a_j)/L&a_j\end{pmatrix},\qquad
+ a_i=1-2Lb_i .
+\]
+In particular \(\Delta=4(1-a_1a_2)\). Near the elliptic disk limit set
+\[
+ c=-\sqrt{a_1a_2}=\cos\theta,\quad s=\sqrt{1-a_1a_2}=\sin\theta>0,
+ \quad d_1d_2=L/s,\quad d_1/d_2=c/a_1,
+\]
+with positive scales. Both maps in \(X=d_i Q, P=P_0/d_i\) at their
+respective ends become \((Q,P_0)\mapsto(cQ-sP_0,sQ+cP_0)\). In the oscillator
+polynomial realization
+\[
+ Q=z+\tfrac12\partial_z,\qquad P_0=i(z-\tfrac12\partial_z),\qquad
+ R z^n=\rho^n z^n,\quad \rho=c+is,\quad w=\rho^2,
+\]
+the stripped round trip based at cap 1 is
+\[
+                  U_1=R D_2\Phi_2 R D_1\Phi_1. \tag{25}
+\]
+At cap 2 interchange labels. The actual quadratic lift is \(\rho^{2n+1}\)
+up to a fixed sign on the connected branch, by the harmonic oscillator
+propagator. Retain the factor \(\rho\) for the order-zero angle measurement,
+even though it is stripped in (25). The measured \(\Delta\) fixes this
+angle. The fixed sign cannot vary between these nearby configurations.
+
+\subsection{The oscillatory trace}
+The algebra in (25) consists of formal series in \(t\) with polynomial
+Weyl coefficients and linear metaplectic maps. Write \(N z^n=n z^n\).
+For a polynomial operator \(A\) define
+\[
+ \Tr_{\rm osc}(R^{2r}A)
+ =\lim_{\eta\downarrow0}\sum_{n\ge0} e^{-\eta(n+1/2)}w^{rn} A_{nn} .
+\]
+Here \(A_{nn}\) is the diagonal coefficient in the monomial basis, which
+is unchanged by normalizing the basis. The definition is coefficientwise,
+with the length carrier and the quadratic lift restored separately.
+
+\begin{lemma}[Trace of the scaled jets]\label{lem:osc}
+At the six nondegenerate returns this functional on the words in (25)
+computes the local stationary coefficients after the conjugation and phase
+removal of Section~7.3. It is cyclic on products with that total rotation.
+\end{lemma}
+\begin{proof}
+Taylor expansion
+at the stationary orbit after scaling all transverse positions and momenta
+by \(k^{-1/2}\) in physical semiclassical coordinates computes the ordinary
+stationary-phase coefficients: the quadratic phase is integrated as a Fresnel
+Gaussian, with each Taylor coefficient a polynomial insertion. The raw
+restrictions have exactly the mixed Fourier kernels giving (23); composition
+and microlocal inversion in these jets are ordinary composition and formal
+inversion after stripping the quadratic maps. Indeed composing kernels and
+Taylor expanding gives the same Gaussian contractions as first applying
+stationary phase in the intermediate variables; this follows by completing
+the square with linear sources and differentiating. One can keep mixed
+phase variables for identity factors (Fourier inversion). The trace quadratic
+form is nondegenerate since the return has no fixed vector. For a polynomial
+times the rotation through \(2r\theta\), its Fresnel trace equals the Abel
+limit of the oscillator sum: insert the oscillator heat damping
+\(\exp(-\eta(N+1/2))\), \(N z^n=n z^n\), and use the Gaussian Mehler
+kernel. Explicitly, up to the scalar \(e^{-ir\theta}\), the kernel in the
+real oscillator coordinate is, for \(v=\eta-2ir\theta\),
+\[
+ \frac{1}{\sqrt{2\pi\sinh v}}
+ \exp\left(-\frac{(x^2+y^2)\cosh v-2xy}{2\sinh v}\right),
+\]
+with the square root continued from positive real \(v\). Polynomial
+insertions differentiate or multiply this kernel. On the diagonal the
+exponent is \(-x^2\tanh(v/2)\), whose coefficient has a finite nonzero
+imaginary limit. As \(\eta\downarrow0\) the diagonal integral and all polynomial
+moments continue to the nondegenerate oscillatory Gaussian (no \(w^r=\pm1\)
+here). Moving polynomials past rotations reduces every word to this case.
+For clarity, commuting a polynomial past a rotation is linear substitution
+on Weyl symbols. After this operation the diagonal of a polynomial is a
+polynomial in \(n\), so the Abel sum is a rational function of \(w^r\)
+regular away from 1. Under a cyclic permutation a monomial shifting
+levels by \(d\) merely reindexes a closed product of matrix elements;
+terms passing below level zero vanish. With heat damping the change of
+weight is a factor \(e^{\pm\eta d}\), tending to one against a regular
+Abel sum. Each coefficient has only finitely many shifts. This also proves
+cyclicity directly, without treating an undamped infinite sum as absolutely
+convergent.
+\end{proof}
+
+\section{The finite spectral map}
+
+\subsection{Filtration and the count of rows}
+
+We now distinguish the \emph{formal normal form} from the preceding
+oscillatory trace. Polynomials in \(Q,P_0\) are Weyl ordered, with adjoint
+fixing the two real generators. A homogeneous degree refers to the
+commuting Weyl symbol, not to the degree after normal ordering.
+
+The flux-normalized reflection is
+\(A_i=q_{i,-}^{1/2}\Phi_i q_{i,+}^{-1/2}\). It is unitary formally: take
+the two local half-waves with traces cancelling at the cap. Their total
+normal current there is zero. Green's identity transfers this to a transverse
+plane, where Fourier transformation gives the difference of the two forms
+with weight \(\sqrt{1-t^2P^2}\); opposite-sign cross terms cancel in the
+skew Green form. Equivalently localize the data in a small ray tube from a
+plane on the interior side to the cap, with side cutoffs outside propagated
+support; errors there are smoothing. Transfer the plane data to the vertex
+plane by free propagation, which preserves the weight. Polarization and
+the two quadratic gauges give precisely \(A_i^*A_i=I\). The free map
+intertwines the two weights, since before the gauges it commutes with the
+longitudinal multiplier. Thus the normalized product is similar to (25).
+
+For Weyl degree filtration \(\mathcal W_d\),
+\([\mathcal W_j,\mathcal W_k]\subset\mathcal W_{j+k-2}\) by \([Q,P_0]=i\).
+The logarithms of the near-identity factors have coefficient at \(t^a\) of
+degree at most \(a+2\). For (24) and the flux factors this is immediate.
+For (23) introduce \(\lambda\) multiplying both cap and quadratic gauge.
+With \(q_{\lambda,\sigma}\) using \(\lambda b_i\), direct differentiation
+of the raw restriction gives
+\[
+ (\partial_\lambda E)E^{-1}=i\sigma
+ (g_i\operatorname{Ad}_E q_{\lambda,\sigma}
+                 -\operatorname{Ad}_E(b_iX^2)).
+\]
+The constant order cancels. If \(\log E\) has the asserted filtration,
+the adjointed \(q\) has degrees at most \(a\) since its leading term is
+scalar, and the other adjoint at most \(a+2\). This proves the bound
+inductively: at each order the equation for the logarithm, by the series
+for the differential of the exponential, is a linear ODE in that coefficient
+with lower coefficients known, preserving the indicated subspace and
+starting at zero. The commutator estimate also handles products, inverses,
+and conjugations by linear real symplectic maps.
+
+On the formal Weyl algebra the antilinear automorphism
+\(i\mapsto-i,\ t\mapsto-it,\ Q\mapsto iQ,\ P_0\mapsto iP_0\) preserves
+the commutation rule, all the corrections and the real rotation action.
+For example \(t^{m-2}X^m\) changes sign, and \(t(P-2\sigma bX)\) is
+unchanged. A skew-adjoint invariant logarithm has \(i\) times real Weyl
+symbols, so at order \(a\) the homogeneous degrees are
+\[
+                        a+2,\ a-2,\ a-6,\ldots . \tag{26}
+\]
+Here the logarithm is of the unitary correction after factoring out the
+rotation. To diagonalize formally at successive orders conjugate by
+\(\exp(i t^a H_a)\): the new term differs by the difference of \(H_a\)
+and its pullback by the round-trip rotation. On homogeneous polynomials
+split into angular Fourier modes; retain the average and invert on each
+nonzero mode \(j\) by the factor \(w^j-1\) with appropriate sign. The
+real solution respects (26). Through order 20 we need no harmonics above
+22. All divisions are legal by \S~7.1. This is an order-by-order construction,
+not a convergent Birkhoff normal form.
+The result through this order is an equality of formal operators modulo
+\(t^{21}\). It is not a spectral decomposition on an infinite Hilbert space.
+
+Let \(D_\ell(n)=\langle n|Q^{2\ell}|n\rangle\) (here a moment, not a flight).
+A homogeneous Weyl symbol of even degree \(2\ell\) has diagonal proportional
+to this moment by rotation averaging; an odd symbol has zero diagonal.
+Call the real polynomials \(F_j\) in the formal diagonal phase
+\((2n+1)\theta+\sum_{j=1}^{10}t^{2j} F_j(n)\) the phase data (ignoring
+the fixed sign). In particular
+\[
+ F_j\in\operatorname{span}\{D_{j+1},D_{j-1},D_{j-3},\ldots\}. \tag{27}
+\]
+Mehler's formula, or the generating function of \(e^{uQ}\), gives
+\[
+ (1-w^r)\sum_{n\ge0}w^{rn}D_\ell(n)=(2\ell-1)!! Z_r^\ell,
+ \qquad Z_r=\frac{1+w^r}{2(1-w^r)}. \tag{28}
+\]
+Indeed normal ordering gives the diagonal generating function
+\(e^{u^2/4}\sum_{a=0}^n\binom na (u^2/2)^a/a!\), whose normalized sum
+is \(e^{Z_r u^2/2}\). In each new order of a power trace, subtract known
+products of previous phases; the new term is \(ir\) times the corresponding
+weighted moment sum with known nonzero scalar. The numbers \(Z_r\) are nonzero
+and their squares distinct for \(1\le r\le6\): a failure requires
+\(w^{2r}=1\) or \(w^{r\pm r'}=1\) for distinct indices. Thus interpolation
+in \(Z_r^2\) recovers all coefficients in (27) through \(j=10\).
+The dimensions including order zero are \(1,2,2,3,3,4,4,5,5,6,6\), total
+41. Use the 66 evaluations at \(0\le n\le5,0\le j\le10\), with the order
+zero lift retained. They are spectral, though not all independent.
+
+\begin{lemma}[Closed paths, differentials and change of base]\label{lem:paths}
+Suppose \(w^d\ne1\) for \(1\le d\le36\). For \(0\le n\le5\), the formal
+phase data through order twenty and each of their first jet derivatives
+are obtained by the simple-root recursion in the section of oscillator
+levels \(0,\ldots,36\). One may insert a derivative with reference axes,
+scales and quadratic gauges fixed, provided the physical lift is not
+removed in taking the derivative. The phase polynomials at the two cyclic
+bases coincide through the orders normalized above, including the common
+order-two background at \emph{all} oscillator levels. These statements
+allow \(w\) to be a root of unity of higher order.
+\end{lemma}
+\begin{proof}
+\emph{Cyclic bases.} If the two normalized flights are \(J_1,J_2\), the
+products \(J_2J_1\) and \(J_1J_2\) are intertwined by \(J_1\). After the two
+formal normalizations by \(V_1,V_2=I+O(t)\), the intertwiner is
+\(V_2^{-1}J_1V_1\), with leading term a nonzero scalar times \(R\).
+Its \((n,n)\) entry is therefore a unit in the series ring for each \(n\).
+Taking that entry in the intertwining equation for the two diagonal forms
+shows their \(n\)-th entries agree modulo \(t^{21}\), since multiplying
+by a diagonal operator selects only that entry on either side. The chosen
+logarithms agree at order zero, hence at every normalized order. Equality
+at all integers gives polynomial equality. This argument also works with
+normalization only through order three and involves no division by a
+difference of oscillator eigenvalues.
+
+\emph{Finite recursion.} Strip the common scalar lift at the reference.
+At order zero the operator is diagonal with entries \(w^j\). On the
+indicated finite section these entries are pairwise distinct. In the
+polynomial representation every occurrence of \(Q\) or \(P_0\) changes
+the level by one. Call one such change a step. From (23)--(24) a correction
+of order \(a\ge1\) uses at most \(3a\) steps: a height term of order
+\(b\ge1\) uses \(b+2\), a factor \(g_i^l(q_{i,\sigma}-1)^l\) at order
+\(a\) uses \(a+2l\) with \(2l\le a\), and a free exponent at order
+\(2l-2\) uses \(2l\) for \(l\ge2\). Products and formal inverses preserve
+the bound. So do the normalizing exponentials by (26) and the flux
+similarities. Rotations cost no steps. A single derivative in \(u_{i,m}\)
+at fixed gauge first inserts \(m\) steps at order \(m-2\), as follows
+directly from the Fourier kernel in Section~7.3. At extra order \(b\)
+it adds at most \(3b\) further steps. This includes \(m=2\), where the
+insertion starts at order zero. A differentiated scalar through order
+20 thus has at most \(3\cdot20+2=62\) steps.
+
+Here is why one counts \emph{closed} paths. Normalize the right vector to
+have coordinate \(n\) equal to one. At order \(a>0\), writing \(U_b\) for
+operator coefficients and \(\lambda_b,r_b\) for root and vector coefficients,
+form
+\[
+ p_a=\sum_{b=1}^a U_b r_{a-b}-\sum_{b=1}^{a-1}\lambda_b r_{a-b},\qquad
+ \lambda_a=(p_a)_n,\qquad (r_a)_j=\frac{(p_a)_j}{w^n-w^j}\quad(j\ne n).
+\]
+The initial vector is the \(n\)-th coordinate vector. Inductively vector
+terms are paths from \(n\) to \(j\) times closed paths at \(n\); scalar
+terms are closed. Transposition gives the corresponding left paths back
+to \(n\). In the first derivative of a scalar the inserted operator joins
+such paths, and scalar products and formal divisions with unit constant
+term add only closed factors. A walk starting and ending at \(n\le5\)
+with at most 62 steps cannot rise above \(5+31=36\), even inside a
+single polynomial factor. Hence one can truncate the ladders themselves
+for these scalar coefficients, not just the final matrices.
+
+To see explicitly that this computes the Weyl data, use the columns of
+the formal conjugating operator as formal right vectors in the full
+algebra and normalize the \(n\)-th coordinate. They satisfy the same
+coefficient equations. In computing a closed scalar, every intermediate
+coordinate needed in recursively substituting these equations lies in
+the stated section: a discarded path could not return with the remaining
+orders. This also follows by expanding the conjugating columns, which
+obey the same step bound. Thus every division actually used is one of
+the finite nonzero gaps. No equation for a remote resonant component has
+to be solved. The left vectors follow from the inverse conjugation.
+
+\emph{Differentiation.} The diagonal entry of a differentiated conjugacy
+is the pairing of the left and right vectors with the differentiated
+operator divided by their pairing. Derivatives of a similarity contribute
+a commutator, whose pairing is zero by the two eigen-equations. This
+identity holds first in the formal algebra, before any truncation.
+Changes of quadratic gauge and dilation at the base differentiate to
+quadratic generators, so their paired terms fit the same two extra steps.
+Cyclic change of base is covered by the intertwining argument. A scalar
+lift, in contrast, is not a similarity. At fixed gauges it is included by
+differentiating the actual restrictions; in moving gauges one must
+restore its derivative explicitly. This proves the assertions, and in
+particular does not identify a finite matrix trace with \(\Tr_{\rm osc}\).
+\end{proof}
+
+\subsection{Quantitative local inverse in rescaled variables}
+
+Take \(L=2,\ e=\zeta^2/(1+\zeta^2)\) and
+\[
+ u_{i,m}=u_m^\circ+\zeta^2 v_{i,m},\qquad
+ u^\circ(x)=1-\sqrt{1-x^2},\qquad t=\zeta^{3/2}T .
+\]
+Here \(v_{i,m}\) denotes a jet coordinate, not the normalized graph error.
+On the target Morse branch, the eliminated diameter angles and jets are
+analytic in \(e\) by the divided critical equation. In a neighborhood of
+its limiting rescaled jets, \(s/\zeta\) is positive analytic, as are
+\(D_i^*=\sqrt\zeta\,d_i\) by \S~7.3. Put
+\[
+ \mathsf X=D_i^*Q,\quad \mathsf V_\sigma=\zeta P_0/D_i^*-2\sigma b_i\mathsf X,
+ \quad G=\sum_{m\ge2}\zeta^{m-2}u_{i,m}T^{m-2}\mathsf X^m .
+\]
+In (23) the exponential after gauge uses
+\(\sum_{m\ge3}\zeta^{m-3}u_{i,m}T^{m-2}\mathsf X^m\); the ordered series uses
+\(G^l((q_\sigma-1)/\zeta)^l\),
+\(q_\sigma=\sqrt{1-\zeta^2T^2\mathsf V_\sigma^2}\). The exponent in (24)
+uses \(iL\nu_l\zeta^{2l-3}T^{2l-2}\mathsf V_-^{2l}\). Every nonconstant
+correction is \(O(\zeta)\) since \(u_{i,3}=O(\zeta^2)\). After stripping
+the common scalar, \((U-I)/\zeta\) has analytic coefficients, with distinct
+unperturbed diagonal entries even at \(\zeta=0\): differences limit to
+nonzero multiples of \(n-n'\). By Lemma~\ref{lem:paths}, finite formal
+eigenvalue recursion thus gives analytic measurements, the coefficients in
+\(T\) of the eigenphases \emph{divided by} \(\zeta\), subtracting the constant
+limiting angle first. This regularization is used for all 66 rows.
+
+More precisely, the order-zero term is \((2n+1)(\theta-\pi)/\zeta\);
+the remaining terms are obtained by expanding the logarithm of the
+simple formal root after restoring its lift and dividing by its limiting
+scalar. As \(U=I+\zeta H\) after stripping and \(\rho\to-1\), this
+logarithm vanishes at \(\zeta=0\). The finitely many
+gap inverses for \(H_0\) stay bounded on a fixed smaller jet neighborhood.
+Thus the regularized map is jointly real analytic there, including at
+\(\zeta=0\). We take \(V\) to denote the vector of its 66 real evaluations,
+ordered by \(6j+n\) for the coefficient of \(T^{2j}\) at level \(n\).
+
+Let \(X\) now denote the 38 rescaled jets of degrees 2 through 20 at both
+ends, and \(Y\) the four jets of degrees 21 and 22.
+
+\begin{proposition}[Quantitative inverse for two caps]\label{prop:inverse}
+In the derivative of \(V\) at the reference, take the columns of \(X\)
+and the two cap-1 columns of \(Y\). Suppose a maximal minor of these 40
+columns has vanishing order \(D<2K-4\) in \(\zeta\) at zero. For aligned
+isospectral pairs as in Section~7 the jets through degree twenty then
+coincide for all sufficiently small amplitudes along the sequence.
+\end{proposition}
+\begin{proof}
+At order 20 only the
+directions \(D_{11},D_9\) in the last block can involve \(Y\), linearly;
+there is no earlier contribution. This follows from the insertion calculation
+in \S~9.1 with extra orders one and zero, respectively. These directions
+span a fixed two-dimensional space \(\mathcal N\) in the 66 rows (already
+the evaluations at \(n=0,1\) distinguish the moments by the generating
+function). Therefore orthogonal projection off \(\mathcal N\) leaves a
+map of \(X\) alone.
+
+Use the 40 columns consisting of \(X\) and the two cap-1 columns of \(Y\).
+Suppose a 40-row minor has vanishing order \(D\) in \(\zeta\). The cofactor
+bound and bounded entries imply a lower singular bound \(c\zeta^D\) for
+these columns. The last two span \(\mathcal N\); minimizing over their
+coefficients gives the same lower bound on the projected derivative on
+\(X\). Its Hessian is uniformly bounded by the analyticity just proved.
+Consequently equal projected data imply
+\[
+           c\zeta^D\|\Delta X\|\le C\|\Delta X\|^2.
+\]
+By \S~7.1 the rescaled difference is \(o(e^{K-2})=o(\zeta^{2K-4})\). Since
+\(2K-4=916>D\), the jets through degree 20 agree exactly. No inverse
+neighborhood uniform in the disk limit is asserted.
+\end{proof}
+
+\section{Why the higher jets follow without infinitely many returns}
+
+\subsection{Cap insertions and the extreme contraction}
+
+Work at the fixed matched domain parameter. For the flux-normalized return
+based at cap \(i\), let \(V_i=I+itH_i+O(t^2)\) conjugate it to diagonal form
+through order three, in the convention \(V_i^{-1} U_i^{\mathrm{norm}} V_i\).
+Write \(\alpha_i=d_i^3u_{i,3}\). The order-one correction of the reflection
+is \(2it\alpha_i Q^3\). If \(R\) on symbols denotes the real rotation of
+\S~7.3, the cubic cohomological equation is
+\[
+ H_i\circ R^2-H_i=2(\alpha_iQ^3+\alpha_j(cQ-sP_0)^3),\quad j\ne i.
+\]
+On the unit circle \((Q,P_0)=(\cos\phi,\sin\phi)\), a right side
+\(2(\alpha_i\cos l\phi+\alpha_j\cos l(\phi+\theta))\) is solved by
+\((\alpha_i\sin l(\phi-\theta)+\alpha_j\sin l\phi)/\sin l\theta\).
+Use \(\cos^3\phi=(3\cos\phi+\cos3\phi)/4\) and set \(\phi=\pi/2\). One finds
+\[
+ C_i=H_i(0,1)=\frac34\frac{\alpha_i c+\alpha_j}{s}
+ -\frac14\frac{\alpha_i\cos3\theta+\alpha_j}{\sin3\theta}
+ =\frac{2c^3\alpha_i+(3c^2-1)\alpha_j}{s(4c^2-1)} . \tag{29}
+\]
+The cubic hypothesis is \(C_1 C_2(C_1^2-C_2^2)\ne0\).
+
+Vary a single \(u_{i,m}\) with the reference quadratic gauge and axes held
+fixed. Suppress \(i\) on the factors. Differentiating the raw cap before
+gauging gives \(\partial E^\sigma=i\sigma t^{m-2}X^m E^\sigma q_\sigma\).
+Therefore
+\[
+ \partial\Phi=it^{m-2}(E^-)^{-1}X^m(E^+q_++E^-q_-\Phi). \tag{30}
+\]
+This works also for \(m=2\) at fixed reference gauge. Put
+\(B_*=E^+q_+^{-1/2},\ T_*=q_++A_i^{-1}q_-A_i\). Multiplying (30) out,
+\[
+ \frac{A_i^{-1}\partial A_i}{it^{m-2}}=B_*^{-1}X^m B_* T_* . \tag{31}
+\]
+For the normalized return based here this is the right logarithmic
+insertion \(U^{-1}\partial U/(it^{m-2})\), since the varied reflection is
+the rightmost factor. Conjugate (31) by \(V_i\). Then
+\(\log(B_* V_i)=it(\alpha_i Q^3+H_i)+O(t^2)\) and
+\(V_i^{-1}T_*V_i=2+O(t^2)\) with order-\(b\) degree at most \(b\) by the
+commutator filtration. The conjugated insertion is self-adjoint, and the
+same antilinear symmetry as in \S~8.1 gives at extra order \(a\) degrees
+congruent to \(m+a\) modulo four. Its highest possible degree is \(m+a\):
+a commutator of order \(b\) adds at most \(b\), as does a flux factor.
+
+In the other direction each commutator with an order-\(b\) generator lowers
+degree by at most \(b+2\), by Weyl contraction, strictly less than \(3b\)
+for \(b\ge2\); a flux factor lowers it by at most \(b\). To reach \(m-3a\)
+one must therefore take exactly \(a\) third contractions of the cubic. On
+the first step only the \(P_0^3\) term can contract three times against
+\(Q^m\); the result is again a pure power of \(Q\). In the Weyl product
+\([Q^m,i C_iP_0^3]\) the third term has coefficient
+\(2i(i/2)^3 C_i=C_i/4\) times \(m^{\underline3}Q^{m-3}\), where the
+underline denotes a falling factorial. Thus the extreme term is exactly
+\[
+           \frac{2d_i^m}{a!}\left(\frac{C_i}4\right)^a
+                  m^{\underline{3a}} Q^{m-3a}. \tag{32}
+\]
+Only \(a=0,1,2,3\) with \(m\ge3a\) are needed. In particular an odd
+degree 21 perturbation at order 20 has degrees 22 and 18, and an even 22
+perturbation has only 22, proving the nuisance-space claim in \S~8.2.
+
+\subsection{Four-return induction}
+
+\begin{proposition}[Recovery beyond degree twenty]\label{prop:tail}
+Assume the matched length and angle of Section~7, equality of the cap jets
+through twenty and \(C_1 C_2(C_1^2-C_2^2)\ne0\). Equality of all stationary
+coefficients for returns one through four implies equality of all cap jets.
+\end{proposition}
+\begin{proof}
+Suppose jets agree through \(2k-2\), \(k\ge11\) (here \(k\) is an integer
+index, not frequency). Define
+\(O_i=d_i^{2k-1}\Delta u_{i,2k-1}, E_i=d_i^{2k}\Delta u_{i,2k}\).
+Through order \(t^{2k}\) all new differences enter linearly since
+\(2(2k-3)>2k\). Differentiate the power trace by cyclicity as
+\(r\operatorname{Tr}(U^r U^{-1}\partial U)\), basing each insertion at
+its own cap. In the coordinates of \S~9.1 the background through order three
+is the rotation times \(1+it^2F_1(N)+O(t^4)\), identical for both bases by
+Lemma~\ref{lem:paths}, which uses no simplicity on the infinite oscillator.
+
+At order \(2k-2\) the summed diagonal insertion has only moments
+\(D_k,D_{k-2}\). Equality of the traces and (28) force that diagonal to
+vanish as a polynomial in oscillator level. The second moment gives by
+(32) \(C_1O_1+C_2O_2=0\); the first gives
+\(2(E_1+E_2)+a_1' O_1+a_2' O_2=0\) for some scalars. At order \(2k\)
+the only correction from the background is its diagonal second-order term
+times that already zero summed diagonal. Odd background orders through
+three vanish. All remaining terms are moments
+\(D_{k+1},D_{k-1},D_{k-3},D_{k-5}\) by the degree interval and congruence
+of \S~9.1. The next two jets \(2k+1,2k+2\) affect only the first two moments.
+Four powers separate the four moments by (28), independently of \(k\):
+after dividing out the known trace factor and \(Z_r^{k-5}\), and absorbing
+the nonzero double factorials into the columns, the matrix is Vandermonde
+in \(Z_1^2,\ldots,Z_4^2\) with reversed columns.
+The last gives \(C_1^3O_1+C_2^3O_2=0\). Together with the first odd equation
+this forces both \(O_i=0\) by (29) and the cubic hypothesis. Now the
+\(D_{k-3}\) equation gives \(C_1^2 E_1+C_2^2 E_2=0\) by (32), and
+\(E_1+E_2=0\) gives both zero. Induction proves equality of all cap jets.
+There is no division by higher rotation resonances.
+\end{proof}
+
+Real analyticity gives
+an equal open boundary arc, hence the same entire connected boundary by
+analytic continuation (for example in arclength from a common point and
+tangent). This proves congruence subject to the finite nonvanishings.
+
+\section{Certificates and genericity}
+
+\subsection{Doublet ranks}
+
+All the small ranks of \S~5 and the first test of \S~6, and every T1 and T2,
+are recomputed in the script. For the profile with sequential coefficients
+from 2 through 10
+\[
+  3+4i,\ 2+i,\ 5+7i,\ 11-3i,\ 6+5i,\ 13+i,\ 7+8i,\ 4+3i,\ 2-9i
+\]
+reduce modulo 65537 using both \(i\mapsto\pm256\). This replaces real and
+imaginary columns by the two split values \(b^+,b^-\), an invertible change;
+\(F^- b^+-F^+ b^-\) supplies the imaginary cross column up to a nonzero
+factor. Replacing \(H_j\) by \(\rho_{n-j}\) in the rank calculations preserves
+the spans, including T2 because the unmultiplied cross is already in the
+span of the first two columns. Try consecutive integer nodes starting at 11,
+rejecting every continued-fraction pole. The first seven regular nodes suffice
+for each T1/T2. At regular nodes (12) constructs the column Taylor arrays;
+\texttt{weights} computes powers of the deficit polynomial and \texttt{minimal} contracts
+them in (10), with the two split channels kept separate. The final ranks are
+ordinary field elimination, not numerical estimates. Even the largest sum of
+products of reduced factors is bounded by \(461\cdot9\cdot65536^2<2^{63}\);
+the unreduced linear recurrence totals are smaller, and reduced before
+multiplication by an inverse. The numbers of full ranks are
+\[
+      4(460-1)=1836\quad\text{and}\quad460-1=459.
+\]
+A nonzero regular minor modulo a prime proves a nonzero rational minor in
+characteristic zero. This uses evaluation of a rational identity, not an
+assumption that a sampled integer is a disk spectral value. There are
+finitely many exceptional algebraic sets of profiles. The additional phase
+exceptions of \S~5 are proper analytic conditions on nonzero coefficients,
+as is real collinearity of the two products there. Rotating or reflecting
+the witness is unnecessary: \(b_q\) and the T2 product have the same weight,
+and both rank conditions are invariant under these motions.
+
+As regression checks the program reconstructs the literal real and
+imaginary columns by dividing the sum by 2 and the difference by 512.
+It computes determinants with the row nodes in increasing order and the
+columns in the displayed test order. Their residues are as follows.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Test&Count&Sum&Product&At gap 4608\\
+\midrule
+T1&1836&60198&29019&11612\\
+T2&459&62471&37796&19954\\
+\bottomrule
+\end{tabular}
+\end{center}
+The four rank-three gaps belong to the \texttt{identities} check; the
+\texttt{doublets} check includes all four gaps above 4600. Short paths
+through gap 40 are also compared with an ordered-composition calculation
+using unnormalized Bessel continuants and Euler derivatives in log radius.
+The divisors in those checks are taken only at regular nodes.
+
+\subsection{Diameter derivative and a valuation certificate}
+
+We describe the actual arithmetic including which derivative is taken.
+Use the finite section in Lemma~\ref{lem:paths}. For the stripped return
+at cap \(i\), let \(r_n,\ell_n\) be right and left formal vectors of the
+simple root starting at level \(n\), with \(n\)-th coordinates one. For a variation of
+\(u_{i,m}\), keep the reference metaplectic gauges and scales \emph{fixed} while
+differentiating the raw product. Then (30) is the only derivative insertion.
+By similarity the resulting eigenvalue derivative is the one in moving
+coordinates \emph{including the lift}, since infinitesimal conjugations have
+zero diagonal in the eigenbasis. More explicitly, changes of plane gauges
+and oscillator scale are similarities of the cyclic product; differentiating
+their intertwining relation gives a commutator whose pairing with left and
+right eigenvectors is zero. For the order-zero row one can check directly
+\(\partial_{b_i}\theta=L a_j/(cs)=d_i^2\), so the rescaled lift derivative
+is \((2n+1)(D_i^*)^2\). Using the stripped constant ground state instead
+would give an incorrect row.
+
+The formal eigenvalue derivative \(\ell_n U^{-1}\partial U r_n/(\ell_n r_n)\)
+for \(\partial\log\lambda_n\) follows by differentiating the eigen-equation.
+By (30) the rescaled phase derivative for \(v_{i,m}\) is
+\[
+ \zeta^{m-2} T^{m-2}
+ \frac{\ell_n (E^+)^{-1}\mathsf X^m(E^+q_++E^-q_-\Phi)r_n}{\ell_n r_n} . \tag{33}
+\]
+Here the factor \(1/(i\zeta)\) converting log to rescaled phase is already
+included. In particular no derivative of a formal eigenvector need be
+computed. The script calculates the series through 20, forming the ordered
+products (23), solving \(E^-\Phi=E^+\), using the commuting exponential
+recursion for (24), and taking the two cyclic products. For
+\(H=(U-I)/\zeta\), \(H_0=\operatorname{diag}(h_j)\), at each new order \(a\)
+of an eigenvector \(r\) the residual
+\(\sum_{b=1}^a H_b r_{a-b}-\sum_{b=1}^{a-1}\lambda_b r_{a-b}\) gives the
+new eigenvalue coefficient in coordinate \(n\); divide the other entries by
+\(h_n-h_j\) for the new vector. Use the transpose for the left vector. The
+column factor \(\zeta^{m-2}\) in (33) is omitted for the reduced matrix.
+The 40 omitted powers sum to \(2\sum_{j=0}^{18}j+19+20=381\).
+
+For the axial witness write \(f=\sum_{j=2}^{10}(a_j\cos j\theta+b_j\sin j\theta)\)
+in \emph{real} coefficients here. Set
+\[
+ (a_6,\ldots,a_{10})=(3,-2,7,5,-4),\qquad
+ (b_4,\ldots,b_{10})=(1,3,2,7,-2,5,4),
+\]
+and solve the six linear equations \(f(0)=f(\pi)=f'(0)=f'(\pi)=0\),
+\(f''(0)=f''(\pi)=1\) for the remaining coefficients. These are triangular
+on even and odd indices with nonzero denominators. The marked critical
+direction stays axial, \(L=2, b_{\mathrm{cap}}=(1-e)/2\), and
+\[
+       c=\frac{\zeta^2-1}{1+\zeta^2},\quad s=\frac{2\zeta}{1+\zeta^2},
+       \quad D_i^*=\sqrt{1+\zeta^2}.
+\]
+At each end \(\sigma=\pm1\), put
+\(r=1+e\sum\sigma^j(a_j\cos j\eta+b_j\sin j\eta)\),
+\(x=\sigma r\sin\eta, u=1-r\cos\eta\). Solve \(u=\sum u_m x^m\)
+triangularly through 22 (linear coefficient of \(x\) is \(\sigma\)). This
+is a specialization of the required \emph{radial} family.
+
+For clarity the solved coefficients are
+\[
+ (a_2,a_3,a_4,a_5)=(61/12,29/2,-133/12,-35/2),\qquad
+ (b_2,b_3)=(-20,-109/3).
+\]
+The cap cubics are \(4376e/3\) and \(1064e/3\) in the common transverse
+coordinate. The column order is cap 1, degrees 2 through 22, then cap 2,
+degrees 2 through 20. For \texttt{axis} an independent calculation over
+\(\mathbb F_{65537}\) at \(\zeta=3/4\) checks \emph{all} \(66\cdot40=2640\)
+entries. It recovers the caps by Lagrange inversion
+\[
+ u_m=\frac1m[\eta^{m-1}]u'(\eta)(\eta/x(\eta))^m,
+\]
+uses 38 levels, and differentiates both moving scales, angle, gauges,
+free flights and scalar lift in a square-zero extension with 40 directions.
+The input increment \(\partial u_{i,m}=\zeta^{4-m}\) implements the reduced
+column. In place of expanding the ordered powers directly, put
+\(\beta=g_i-b_iX^2\), \(W=(q_\sigma-1)/\zeta\), and let a dot mean
+\(T\partial_T\). The ordered series satisfies
+\[
+ \dot E=i\sigma(\dot\beta E+\dot G E W+G E\dot W),\qquad E(0)=I,
+\]
+since the height factors commute with one another, as do the momentum
+factors on the right. This gives a triangular recursion. Differentiating
+the right eigenvalue recursion and dividing the resulting root differential
+by the root and by \(i\zeta\) bypasses the insertion formula (33).
+
+The \texttt{caps} and \texttt{axis} checks give rank 40 over \(\mathbb F_{65537}\), the
+former at independent cap jets and the latter on this profile at
+\(\zeta=3/4\). Only the latter type of witness is relevant to restricted
+genericity. For \texttt{bound} work in the 257-adic integers with \(i\) lifting 16,
+the scale square root lifting 1, and evaluate at \(\zeta=257\). All the
+reduced entries have integral Taylor coefficients in \(\zeta\): the displayed
+series use only unit factorials, unit cap reversions and square roots of
+units on their Hensel branches. The stripped \(U-I\) is divisible by
+\(\zeta\); the gaps of \(H_0\) have constant term \(-4i(n-j)\) for distinct
+levels through 36, hence units. All vector and scalar recursions preserve
+integrality. It suffices to work modulo \(257^{203}\) before the single
+division by 257 and retain 202 reliable digits thereafter. Subsequent
+calculations can keep a guard digit, since only unit divisions enter the
+matrix construction.
+
+In rectangular elimination choose a pivot of minimal valuation in the
+current column. A row below it can be cleared modulo the working power by
+dividing both entries by the pivot power of 257 and inverting only the
+remaining unit. These are determinant-preserving row additions on the
+eventually selected rows: each selected row has used only previously
+selected ones. No division of a whole row by a nonunit is required. The
+script obtains sum of pivot valuations \emph{201}, less than 202. In all
+three checks the selected rows, numbered \(6j+n\) from zero, are
+
+\begin{center}\small\ttfamily
+0 6 7 12 13 18 19 24 25 30 31 36 37 42 43 48 49 54 55 60 61\\
+21 26 32 33 38 39 44 45 46 50 51 52 56 57 58 59 62 63 64
+\end{center}
+For these exact ordered rows the verifier also recomputes the determinants
+by fraction-free elimination on integer representatives. It checks, column
+by column in each geometry, the \(66-41=25\) excess evaluation equations
+from the moment spans in (27), using unit pivots at the working precision.
+The residues for
+\texttt{caps} and \texttt{axis} are respectively 35903 and 58960 modulo
+65537. For \texttt{bound} one obtains
+\[
+ \det J_{\rm red}(257)\equiv236\cdot257^{201}\pmod{257^{202}},\qquad
+ \operatorname{rank}_{\mathbb F_{257}}(\text{full reduced matrix}\bmod257)=11.
+\]
+The valuation 201 proves a nonzero minor in characteristic zero; it does
+\emph{not} give rank 40 over the residue field. The chosen Hensel roots
+realize the Taylor branch at zero (and one embedding of the Gaussian
+rationals), so an identically zero Taylor coefficient would remain zero
+under this specialization.
+Were the reduced determinant zero to order at least 202 at \(\zeta=0\),
+its value at 257 would be zero modulo \(257^{202}\). Therefore its order
+is \emph{at most} 201, not necessarily exactly 201. Restoring the powers in
+(33) yields \(D\le381+201=582\).
+
+\subsection{Passage to a generic marked minimum}
+
+The six axial constraints are for arithmetic only. Consider the incidence
+space of a profile and a marked angle modulo a full turn with
+\(A'(u)=0, A''(u)>0\). Rotate the angle to zero. In these coordinates the
+fiber is a linear hyperplane intersected with an open half-space, and the
+incidence space is connected. On it the continued target jets at zero
+parameter are analytic functions of the marked data, coefficient by
+coefficient: solve the transverse equations and the divided scalar critical
+equation, using \(A''(u)\ne0\), then choose the positive scales. In particular
+the coefficients through 582 of the full determinant in \S~10.2 are analytic
+there. The witness belongs to this space; it need not select a \emph{global}
+minimum there. The valuation proves that these coefficients do not all
+vanish identically. Failure is a proper analytic subset. The same applies
+to cubic separation: after clearing denominators and replacing \(\alpha_i\)
+by \((D_i^*)^3 u_{i,3}\) in the numerators in (29), the product of the two
+numerators and the difference of their squares is analytic. At the axial
+witness these expressions are nonzero at the rational specialization in
+\texttt{axis}; along this axial line they are polynomial/rational in \(\zeta\) and
+the positive \(\sqrt{1+\zeta^2}\), with no singularity between zero and
+that specialization. Hence some finite Taylor coefficient is nonzero.
+For a profile outside these exceptional sets the determinant and cubic
+condition hold for \emph{all} sufficiently small positive parameters by
+analyticity, not just for a sequence of them.
+
+Morseness on the circle modulo \(\pi\) is open and generic: the two second
+harmonics give determinant 32 in \((A',A'')\), so the degenerate incidence
+has codimension two before projecting out the angle. On the Morse locus
+the gradients of different critical values with respect to those two
+coefficients are \(2(\cos2u,\sin2u)\), distinct modulo \(\pi\); hence ties
+are nongeneric. Nonzero \(f_6\) gives a Morse hexagon profile, though the
+strict separation at the chosen minimum does not require it. The projection
+of the marked incidence is locally a diffeomorphism at a Morse point, with
+only finitely many branches over each Morse profile. The exceptional analytic
+sets thus project to null sets, and one can impose the finite nonvanishings
+openly on all minimum branches there. Intersect with the open dense
+full-measure conditions of \S\S~5--6. The different witnesses need not be the
+same. This proves the stated genericity.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+For any fixed profile in this intersection, a sequence of noncongruent
+isospectral competitors at amplitudes tending to zero would satisfy (21)
+by Proposition~\ref{prop:align}. Section~7 then gives a matched diameter
+with equal lengths, angles and six full power traces. The jet discrepancy
+in the regularized variables is \(o(\zeta^{916})\), whereas the selected
+minor has order at most 582. Proposition~\ref{prop:inverse} forces
+agreement through degree twenty, and Proposition~\ref{prop:tail} gives all the remaining
+jets. Analytic continuation gives congruence, contradicting the choice of
+the sequence. This is precisely the asserted threshold for each profile.
+\end{proof}
+
+\paragraph{Author contributions and use of AI.} Peiwei Wu and Qian Peng conceived the project, designed the research strategy, and supervised the verification and manuscript preparation. Large language models (Antigravity) were used as research assistants for proof exploration, computational verification scripts, and LaTeX drafting; all mathematical arguments and final claims were reviewed and verified by the authors.
+
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+\bibitem{DSKW} J. De Simoi, V. Kaloshin and Q. Wei,
+Dynamical spectral rigidity among \(\mathbb Z_2\)-symmetric strictly convex
+domains close to a circle, \emph{Ann. of Math.} (2) \textbf{186} (2017), 277--314.
+
+\bibitem{Greiner} P. Greiner, An asymptotic expansion for the heat equation,
+\emph{Arch. Rational Mech. Anal.} \textbf{41} (1971), 163--218.
+
+\bibitem{GM} V. Guillemin and R. Melrose, The Poisson summation formula for
+manifolds with boundary, \emph{Adv. Math.} \textbf{32} (1979), 204--232.
+
+\bibitem{HZ12} H. Hezari and S. Zelditch, \(C^\infty\) spectral rigidity of
+the ellipse, \emph{Anal. PDE} \textbf{5} (2012), 1105--1132. arXiv:1007.1741.
+
+\bibitem{HZ22} H. Hezari and S. Zelditch, One can hear the shape of ellipses
+of small eccentricity, \emph{Ann. of Math.} (2) \textbf{196} (2022), 1083--1134.
+Preprint arXiv:1907.03882 (2019).
+
+\bibitem{HZJ} H. Hezari and S. Zelditch, Eigenfunction asymptotics and
+spectral rigidity of the ellipse, \emph{J. Spectr. Theory} \textbf{12} (2022),
+23--52. arXiv:2006.16685.
+
+\bibitem{HZC} H. Hezari and S. Zelditch, Centrally symmetric analytic plane
+domains are spectrally determined in this class, arXiv:2104.08534 (2021).
+
+\bibitem{Hormander} L. H\"ormander, Fourier integral operators. I,
+\emph{Acta Math.} \textbf{127} (1971), 79--183.
+
+\bibitem{Hu} X. Hu, Generic spectral determination of convex drums,
+\href{https://hexagonmath.org/2612.02166v1}{Hexagon preprint 2612.02166},
+December 15, 2026.
+
+\bibitem{ISZ} A. Iantchenko, J. Sj\"ostrand and M. Zworski,
+Birkhoff normal forms in semi-classical inverse problems,
+\emph{Math. Res. Lett.} \textbf{9} (2002), 337--362. arXiv:math/0201190.
+
+\bibitem{Kac} M. Kac, Can one hear the shape of a drum?,
+\emph{Amer. Math. Monthly} \textbf{73} (1966), no. 4, part II, 1--23.
+
+\bibitem{MM} S. Marvizi and R. Melrose, Spectral invariants of convex planar
+regions, \emph{J. Differential Geom.} \textbf{17} (1982), 475--502.
+
+\bibitem{MMshort} S. Marvizi and R. Melrose, Some spectrally isolated convex
+planar regions, \emph{Proc. Natl. Acad. Sci. USA} \textbf{79} (1982), 7066--7067.
+
+\bibitem{MelHeat} R. Melrose, Isospectral sets of drumheads are compact in
+\(C^\infty\), \href{https://math.mit.edu/~rbm/papers/isospectral/isospectral.pdf}{preprint 048-83} (1983).
+
+\bibitem{MelLect} R. Melrose, The inverse spectral problem for planar domains,
+\emph{Instructional Workshop on Analysis and Geometry}, Part I (Canberra, 1995),
+Proc. Centre Math. Appl. \textbf{34} (1996), 137--160.
+
+\bibitem{MS} R. Melrose and J. Sj\"ostrand, Singularities of boundary value
+problems. I, II, \emph{Comm. Pure Appl. Math.} \textbf{31} (1978), 593--617;
+\textbf{35} (1982), 129--168.
+
+\bibitem{OPS} B. Osgood, R. Phillips and P. Sarnak, Moduli space, heights
+and isospectral sets of plane domains, \emph{Ann. of Math.} (2)
+\textbf{129} (1989), 293--362.
+
+\bibitem{PT} G. Popov and P. Topalov, From K.A.M. tori to isospectral
+invariants and spectral rigidity of billiard tables, arXiv:1602.03155 (2016).
+
+\bibitem{PT24} G. Popov and P. Topalov, Elliptic non-degeneracy and spectral
+rigidity of classical billiards, arXiv:2401.16510 (2024).
+
+\bibitem{Siegel} C. L. Siegel, {\"U}ber einige Anwendungen diophantischer
+Approximationen, \emph{Abh. Preu\ss. Akad. Wiss., Phys.-Math. Kl.}
+(1929), no. 1, 1--70.
+
+\bibitem{SZ} J. Sj\"ostrand and M. Zworski, Quantum monodromy and semi-classical
+trace formulae, \emph{J. Math. Pures Appl.} (9) \textbf{81} (2002), 1--33.
+arXiv:math/0108052.
+
+\bibitem{Z00} S. Zelditch, Spectral determination of analytic bi-axisymmetric
+plane domains, \emph{Geom. Funct. Anal.} \textbf{10} (2000), 628--677.
+arXiv:math/9901005.
+
+\bibitem{Z04} S. Zelditch, Inverse spectral problem for analytic domains I:
+Balian--Bloch trace formula, \emph{Comm. Math. Phys.} \textbf{248} (2004),
+357--407. arXiv:math/0111077.
+
+\bibitem{Z09} S. Zelditch, Inverse spectral problem for analytic domains, II:
+\(\mathbb Z_2\)-symmetric domains, \emph{Ann. of Math.} (2) \textbf{170} (2009), 205--269.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,26 @@
+{
+  "title": "Generic Dirichlet spectral rigidity for degree-ten perturbations of the disk",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-19",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "For an open dense set of full Lebesgue measure in the real 18-dimensional space of trigonometric profiles supported on harmonics two through ten, each exact radial graph r = 1 + e f(θ) at all sufficiently small positive amplitudes is determined up to Euclidean isometry by the Dirichlet spectrum among bounded real-analytic strictly convex planar domains. The competitors need not have symmetry, simple length spectrum or a prescribed radius of analyticity. Heat invariants control the boundary discrepancy at its own scale. Periodic polygon actions and disk frequency splittings give finite-order alignment. Six localized returns of a common diameter then determine two independent boundary jets through degree twenty, and four returns separate the higher coefficients by induction. Exact finite-field ranks and a 257-adic determinant bound give a vanishing order at most 582 for the rescaled minor.",
+  "keywords": [
+    "inverse spectral geometry",
+    "Dirichlet Laplacian",
+    "strictly convex planar domains",
+    "billiard wave trace",
+    "spectral rigidity"
+  ],
+  "language": "eng"
+}
