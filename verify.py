@@ -347,7 +347,7 @@ def check_hessians(windows, determinants):
             assert check_path(links[::-1] * repeat)[0] == delta
             if sign == 1:
                 assert (phase + sign) % 8 == (4 * repeat + 2) % 8
-    print('Schur pivots, orientation phases, F" / S_uv and unequal-curvature returns: OK')
+    print('Sample Schur pivots, phase counts, F" / S_uv and unequal-curvature returns: OK')
 
 
 def check_weights():
@@ -370,7 +370,7 @@ def check_weights():
     print('squared DtN weights and primitive-period factor: OK')
 
 
-def check_visibility_and_multiplicity():
+def check_auxiliary_identities():
     for growth, order in ((-1, 2), (0, 3)):
         decay = min(1, Fraction(1, 2) - growth)
         assert decay > Fraction(1, order)
@@ -381,7 +381,7 @@ def check_visibility_and_multiplicity():
             numerator = part**2 * (4 * total**2 - sign) - total**2 * (4 * part**2 - sign)
             assert numerator == sign * (total - part) * (total + part)
         assert 4 - sign > 0
-    print('visibility exponents, independent phase rays and bidegree-(2,2) monotonicity identity: OK')
+    print('Illustrative only: exponent inequalities, a 2x2 determinant and a polynomial on a rational grid: OK')
 
 
 def cyclic(word):
@@ -438,7 +438,7 @@ def check_profiles():
     order_bound = 201 + 2 * sum(range(19)) + 19 + 20
     assert order_bound == 582 and 2 * 293 - 4 <= order_bound < 2 * 294 - 4
     assert 2 * 460 - 4 == 916
-    print('profile filters, second-harmonic determinant 32, conditional alignment thresholds: OK')
+    print('Profile filters, determinant 32 in cosine/sine coordinates (a2,b2), conditional alignment thresholds: OK')
 
 
 def check_pencil_distinction():
@@ -495,7 +495,7 @@ def low_identities():
     assert rank_mod([vector[2:] for vector in [*beta.values(), 2 * phases[3] - phases[6], phases[2]]]) == 9
     plus, minus = split_profile(1), split_profile(-1)
     assert (plus[2] * plus[9] * minus[4] * minus[7] - minus[2] * minus[9] * plus[4] * plus[7]) % PRIME
-    print('Low channel ranks 9,7,6,5; gaps 12..18; phase and sign tests: OK')
+    print('Rank certificates: low channels 9,7,6,5; gaps 12,14,16,18 all rank 3. Phase and sign checks: OK')
 
 
 def check_selection():
@@ -753,7 +753,7 @@ def oscillator_identities():
 def check_algebra():
     check_hessians(check_windows(), check_iterates())
     check_weights()
-    check_visibility_and_multiplicity()
+    check_auxiliary_identities()
     for repeat in RETURNS:
         check_trace_words(repeat)
     check_profiles()
@@ -1629,7 +1629,8 @@ def diameter(mode):
         print('Characteristic-zero rank 40; Taylor vanishing order <= 582')
     else:
         assert residue == {'caps': 35903, 'axis': 58960}[mode]
-        print(mode, 'rank 40, selected determinant mod 65537:', residue, flush=True)
+        label = 'caps (auxiliary unequal germs)' if mode == 'caps' else 'axis (radial jets)'
+        print(label, 'rank 40, selected determinant mod 65537:', residue, flush=True)
         if mode == 'axis':
             check_moving_derivatives(matrix)
 

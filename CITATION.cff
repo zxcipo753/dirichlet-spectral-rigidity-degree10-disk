@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the preprint for the theorem and this bundle for the verification code."
 type: software
 title: "Generic Dirichlet spectral rigidity for degree-ten perturbations of the disk"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-19"
 authors:
   - given-names: Peiwei
@@ -41,4 +41,4 @@ preferred-citation:
   year: 2026
   month: 12
   date-released: "2026-12-19"
-  version: "1.0.0"
+  version: "1.1.0"

@@ -11,7 +11,7 @@
 \setlength{\emergencystretch}{2em}
 \raggedbottom
 \title{Generic Dirichlet spectral rigidity\\for degree-ten perturbations of the disk}
-\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\author{Peiwei Wu \and Qian Peng\thanks{corresponding author: \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}}}
 \date{December 19, 2026}
 
 \begin{document}
@@ -73,10 +73,11 @@ which uniqueness is tested.
 
 \paragraph{Heat invariants and near-boundary orbits.}
 Melrose's Canberra lectures of 1995 \cite[\S\S11--14]{MelLect} explain both the
-disk argument and the limitations of the heat invariants. The high curvature
-squares and the compactness mechanism in his separate manuscript
-\cite{MelHeat} are fundamental here; see also Osgood--Phillips--Sarnak
-\cite{OPS} on isospectral sets. Compactness for one spectrum does not
+disk argument and the limitations of the heat invariants. His separate
+preprint \cite[\S2, Proposition~1 and Theorem~1]{MelHeat} gives the
+nonzero curvature-derivative squares and their compactness application;
+its \S\S3--4 also use a flat model and second variation. See also
+Osgood--Phillips--Sarnak \cite{OPS} on isospectral sets. Compactness for one spectrum does not
 control the quotient of two nearby boundaries by their distance as the
 spectrum varies. Section~2 obtains this control. Marvizi--Melrose
 \cite[\S\S5--9]{MM} extract invariants from near-boundary billiard lengths,
@@ -86,33 +87,56 @@ two-parameter family of spectrally isolated regions including the circles
 second domain outside it. Here we use extrema in individual winding-one
 windows, not injectivity of the sequence of near-boundary invariants.
 
-\paragraph{Ellipses and deformations.}
+\paragraph{Near-circular examples and ellipses.}
+Watanabe's first result \cite{Watanabe} uses combined Dirichlet and Neumann
+data. For examples of nearly circular ovals determined by Dirichlet data
+alone see the sequel \cite{WatanabeII} and the accounts in
+\cite[p.~2 of the preprint]{HZC} and \cite[p.~2]{Hu}. Such examples do not
+give an interval on each ray in an open full-measure set of profiles.
+Bogosel--Henrot--Lucardesi \cite[\S3.2]{BHL} use first and second variations
+of disk double eigenvalues in a diameter-constrained, constant-width
+setting. Here we need the first possible term for every tested higher
+gap, including grouped steps in the boundary expansion.
+
 Hezari--Zelditch \cite{HZ12,HZJ} prove infinitesimal rigidity of ellipses
 for smooth variations with the symmetries of an ellipse, first by wave
-variation and then by concentration of eigenfunctions. Their 2019 preprint
-and 2022 Annals article \cite{HZ22} are one further result: a sufficiently
+variation and then by concentration of eigenfunctions. Their Annals
+theorem \cite[Theorem~1.1]{HZ22} is a pair result: a sufficiently
 small-eccentricity ellipse is determined even against \emph{all smooth}
 competitors, without convexity or symmetry on that side, for either the
 Dirichlet or the Neumann spectrum separately. This is stronger
 on competitors than Theorem~\ref{thm:main}, but it requires an ellipse as
-reference. Their near-circle heat estimates and visibility of periods below
-the perimeter (Proposition 2.1 and Theorem 1.4 of the preprint) are
-especially close to our starting point. We include the
-fixed-window calculation because we also need the relative phases and,
-at an isolated diameter, the entire return symbol.
+reference. Koval \cite[Theorem~2]{Koval} also gives a local pair result
+for almost every ellipse, with an exceptional set of eccentricities,
+high-norm bounds (\(k\ge39\)) and \(C^{10}\) closeness.
 
+\paragraph{Periods and cancellations.}
+The near-circle heat estimates, winding-one visibility and loop parametrix
+of \cite[Proposition~2.1, Corollary~2.2 and Theorems~1.4, 5.3]{HZ22} are
+especially close to our starting point (numbering as in the revised
+preprint cited below). We rederive visibility in fixed windows to track
+relative phases and, at an isolated diameter, the entire return symbol.
+For the order of the principal term compare \cite[Remark~5.2]{HZ22} and
+Vig \cite{Vig}; \S~4.2 compares the phases separately. Koval--Vig
+\cite[Theorem~1.1]{KV} construct, for each prescribed finite \(N\), small
+deformations with a periodic length near which the trace is \(C^N\).
+This is not a single example with a \(C^\infty\) trace there. Cancellation
+between orbits explains why we require a common principal phase in (14)
+and isolate the returns used in (22).
+
+\paragraph{Deformations.}
 De Simoi--Kaloshin--Wei \cite{DSKW} prove dynamical rigidity for
-length-isospectral deformations within the reflection-symmetric, sufficiently
-smooth near-circle class. Their Laplace application uses generic dynamical
-hypotheses; the visibility argument of \cite[Theorem 1.6 of the preprint]{HZ22}
+length-isospectral deformations in the reflection-symmetric class
+sufficiently near the circle in \(C^8\). Their Laplace application uses
+generic dynamical hypotheses; \cite[Theorem~1.6 of the revised preprint]{HZ22}
 gives Laplace rigidity for axially symmetric near-circle deformations.
-Neither result supplies a
-path between two arbitrary isospectral domains. Popov--Topalov
-\cite[Theorems 4 and 5]{PT} obtain normal-form invariants under weak
-isospectrality of families. Their planar bouncing-ball application uses
+Neither result supplies a path between two arbitrary isospectral domains.
+Popov--Topalov \cite[Theorems~4--5]{PT} obtain normal-form invariants for
+\(C^1\) families under weak isospectrality hypotheses (H1)--(H2).
+Their planar bouncing-ball application uses
 commuting symmetries, an elliptic 4-elementary orbit and twist. They obtain
 infinite-order contact along the deformation, hence equality in the analytic
-case, including near ellipses outside the specified exceptions. The KAM
+case, including near ellipses outside five exceptional confocal families. The KAM
 method accommodates weaker spectral information along a family; our
 problem gives exact spectra at two endpoints but no family. Their later
 elliptic nondegeneracy and rigidity result \cite{PT24} concerns Liouville
@@ -121,18 +145,28 @@ billiard tables of classical type on the ellipsoid, not general plane domains.
 \paragraph{Analytic determination from reflected rays.}
 Zelditch \cite{Z00} recovers analytic domains in a class with two reflection
 symmetries and a distinguished nondegenerate bouncing ball of simple length.
+The elliptic nonresonance condition there is stronger than our finite one.
 The localized boundary expansion in \cite{Z04,Z09} leads to determination
 within classes with a reversing reflection or prescribed dihedral symmetries,
-with hypotheses on the multiplicities of iterate lengths. Hezari--Zelditch
-\cite{HZC} treat central symmetry, with nondegeneracy, a cubic condition
-and multiplicity one at the orbit length and its double. Their genericity
-within centrally symmetric convex domains does not make those domains
-generic among unrestricted profiles. These theorems identify
-or relate endpoint germs by symmetry. Quantum monodromy and recovery of
-normal forms are established techniques \cite{SZ,ISZ}. The difficulty of
-inverting for independent ends is discussed in \cite[\S1.4]{Z09}.
-Our argument uses low-degree terms in the Weyl symbols at consecutive
-orders to separate the ends. We do not claim global inversion from one
+with hypotheses on the multiplicities of iterate lengths.
+Hezari--Zelditch \cite[Theorem~1.1 and Proposition~4.2]{HZC} treat simply
+connected centrally symmetric analytic domains with a distinguished
+invariant bouncing ball through the origin. They require nondegeneracy,
+a nonzero cubic, multiplicity one at the length \(2L\) and its double
+\(4L\), and \(4L\ne|\partial\Omega|\); in the elliptic case they exclude
+\(\cos(\alpha/2)\in\{0,1/2,1\}\) for the Floquet angle \(\alpha\).
+Their Maslov indices distinguish the two curvature branches, addressing
+also the up/down symmetry argument in \cite{Z09}. Genericity in the
+centrally symmetric class is not genericity among our profiles. Here the
+angle fixes only a product of two curvature factors (\S~7.3), not the
+individual curvatures.
+
+Quantum monodromy and recovery of normal forms are established techniques
+\cite{SZ,ISZ}. Zelditch \cite[\S1.4]{Z09} already discusses the difficulty
+of independent ends and the possibility of using lower derivatives.
+Our argument combines a finite local inverse with low-degree terms in the
+Weyl symbols at consecutive orders to separate the ends. We do not claim
+global inversion from one
 unmarked orbit: other spectral data put the jets in a small neighborhood
 before the return map is inverted.
 
@@ -147,7 +181,7 @@ by polygonal approximation. The admissible coefficient set near the disk
 is a countable union of compact subsets, so the entire family can be missed
 by an ambient residual set. On a noncircular slice the same observation
 uses the polygonal approximations preserving area and perimeter in
-\cite[Proposition 6.2]{Hu}; the circular slice is a singleton. As Hu
+\cite[proof of Proposition~6.2]{Hu}; the circular slice is a singleton. As Hu
 explains in Remark 7.3, the small-time expansion at a fixed polygon does
 not pass directly to an individual smooth limit. Even residuality in
 coefficient space would imply
@@ -615,27 +649,47 @@ diagonal \(F(u)=S(u,u)\). Its critical values describe the same orbits.
 
 \subsection{Spectral visibility in a single-count window}
 
-Use propagation for the smooth Dirichlet wave equation~\cite{MS,GM}:
-away from time zero propagation is along generalized rays, with the usual
-transverse reflection parametrix off glancing. On restricting the two boundary
-variables to the diagonal and integrating, only equal incoming and outgoing
-tangential covectors can contribute, hence only periodic configurations.
-This is the wavefront restriction/pushforward rule with time frequency
-nonzero; it can equally be applied to the normal traces of the Dirichlet
-sine kernel. The windows above exclude all periodic glancing contributions.
-We give the local calculation on the transverse patches, in particular the
-relative phases, rather than assuming a noncancellation theorem.
+\paragraph{Boundary propagation.}
+Both boundaries now have strictly positive curvature by \S~2.2. Let
+\(\Lambda\) be the retarded Dirichlet-to-Neumann map with outward normal
+\(\nu\). For \(t>0\) its kernel is the negative double normal boundary
+trace of \(\sin(t\sqrt{\Delta_D})/\sqrt{\Delta_D}\): in a real orthonormal
+eigenbasis of frequencies \(\lambda_j\), Green's identity gives
+\[
+ \Lambda(t,s,s')=-\sum_j\frac{\sin(t\lambda_j)}{\lambda_j}
+     \partial_\nu u_j(s)\,\partial_\nu u_j(s').
+\]
+We use the following \emph{kernel} wavefront inclusion from boundary
+propagation~\cite{MS,GM}; see also \cite[proof of Lemma~12]{HHHZ} and,
+off glancing, \cite[Lemmas~2--3]{HZ12}. Away from zero time the temporal
+covector is nonzero. In the cone selected by synthesis with \(e^{-ikt}\),
+\[
+ (t,s,s';-k,\eta,-\eta')\in\operatorname{WF}(\Lambda),\qquad k>0,
+\]
+requires a single generalized unit-speed ray from \(s'\) to \(s\) in time
+\(t\), with initial and final tangential projections \(\eta'/k,\eta/k\).
+The input sign is reversed in the kernel; the opposite cone follows by
+reality. The time covector permits pullback to \(s=s'\), and integration
+in \(s\) retains only \(\eta=\eta'\), hence only periodic rays. Periodic
+gliding would require a perimeter multiple, excluded in \S~4.1. The scalar
+Poisson inclusion alone would not justify discarding nonperiodic patches
+of this kernel.
 
-Let \(h=x\cdot\nu>0\) for an interior origin, \(\nu\) outward. For positive
-time the retarded Dirichlet-to-Neumann response is
-\(-\sum_j\sin(t\lambda_j)\partial_\nu u_j\otimes\partial_\nu u_j/\lambda_j\)
-by Green's identity in an orthonormal real eigenbasis of frequencies
-\(\lambda_j\). Rellich's identity \(\int h|\partial_\nu u_j|^2=2\lambda_j^2\)
-(commute the Laplacian with \(x\cdot\partial_x\)) gives the spectral weighted
-trace \(G(t)=-2\sum_j\lambda_j\sin(t\lambda_j)\). Time testing off zero makes
-the series smooth in space. Set
-\(Z(k)=k^{-1}\int e^{ikt}\chi(t)G(t)\,dt\) for a smooth cutoff in the window.
+For an interior origin put \(h=x\cdot\nu>0\). Rellich's identity
+\(\int h|\partial_\nu u_j|^2\,ds=2\lambda_j^2\) (commute the Laplacian
+with \(x\cdot\partial_x\)) gives, for \(C(t)=\Tr\cos(t\sqrt{\Delta_D})\),
+\[
+ G(t)=\Tr_{ds}(h\Lambda(t))=-2\sum_j\lambda_j\sin(t\lambda_j)=2\partial_t C(t).
+\]
+With \(\widehat g(k)=\int e^{ikt}g(t)\,dt\) and a smooth cutoff in the window,
+\[
+ Z(k)=k^{-1}\widehat{\chi G}(k)
+     =-2i\widehat{\chi C}(k)-2k^{-1}\widehat{\chi' C}(k).
+\]
+The last term is rapidly decreasing if \(\operatorname{supp}\chi'\) misses
+all periods. We do not make that assumption for a general visibility test.
 
+\paragraph{Transverse flights.}
 Write \(x(s)\) for the arclength parametrization and \(\omega(\alpha)\) for
 the unit vector of angle \(\alpha\). Restrict the kernel
 \[
@@ -651,8 +705,9 @@ Only in the propagation argument does \(B\) denote a flight. The inverses
 are two-sided microlocal parametrices. The full construction and its
 trace identity are given in Lemma~\ref{lem:return}; its proof uses only
 transversality for the flight formula, independently of any spectral
-matching. In particular the \(q\)-flight response on our patches is
-\((Q_--Q_+)T^q\), with consecutive patch indices implicit.
+matching. On the selected spacetime branch the \(q\)-flight response has
+amplitude \((Q_--Q_+)T^q\) in the time synthesis, with consecutive patch
+indices implicit and the travel phase retained in each flight.
 
 For one link of length \(\ell\), angular stationary phase has second derivative
 \(-\ell\) in either orientation; the principal inverse weight at the source
@@ -661,7 +716,8 @@ factor \((k/2\pi)^{1/2}\) and leading weight \(\gamma_u/\sqrt\ell\).
 The twist \(b=\ell_{uv}=\gamma_u\gamma_v/\ell>0\). Eliminating the
 \(q-1\) intermediate vertices with negative Hessian \(H\) gives
 \(S_{uv}=\prod b/|\det H|>0\) by successive tridiagonal Schur complements.
-The normal weights telescope at the reflections and
+The squared source weights divided by \(|\det H|\) telescope to
+\((\gamma_{\mathrm{in}}/\gamma_{\mathrm{out}})S_{uv}\) by reflection, and
 \((Q_--Q_+)/k\) has symbol \(-2i\gamma_{\mathrm{out}}\). Time localization
 multiplies the principal symbol by \(\chi(F)\) (Taylor expand the frequency
 convolution); each derivative of the cutoff costs a lower order here. Thus
@@ -676,7 +732,37 @@ the patches can be taken nonnegative with sum one near periodic starts.
 Remainders here are for each fixed domain. No shape derivative of a wave
 remainder will be taken.
 
-For \(\chi\ge0\) the sum is the Fourier transform of a positive measure.
+\paragraph{Comparison of phases.}
+Take \(\chi=1\) near all periods in the window, with its transitions away
+from periods. After removing \(-2i\), (14) gives the phase of the loop
+integral for \(\widehat{\chi C}(k)\), before stationary phase in the start:
+\[
+ (-1)^q e^{-i\pi(2q-1)/4}=i^q e^{i\pi/4}.
+\]
+Here \(q\) negative angular directions and \(q-1\) negative intermediate
+directions contribute in addition to the Dirichlet signs. For large link
+counts under his length noncoincidence hypothesis, Vig
+\cite[Theorem~1.3 and \S6.3]{Vig} gives a related winding-one loop
+parametrix. Indeed \(-S_u=\cos\omega_1\) for the initial angle from the
+tangent, so \(S_{uv}=\sin\omega_1|\partial_v\omega_1|\). With positive
+principal weight his displayed \(e^{+i\xi(t-\Psi)}\) branch has phase
+\((-1)^q e^{i\pi/4}\). Our transform selects its conjugate. The ratio of
+our phase to that conjugated phase is \(e^{-i\pi(q-1)/2}\), not a universal
+Fourier normalization.
+
+As a sign check, on the disk at fixed \(q\ge3\) and \(0<m/k<1\) away
+from the endpoints, stationary phase in the angular integral for \(J_m(k)\)
+gives a positive multiple of \(\cos(I-\pi/4)\) to leading order, where
+\(I=\sqrt{k^2-m^2}-m\arccos(m/k)\). Thus the leading radial zero condition
+is \(I/\pi+1/4\in\mathbb Z\). Its positive \(q\)-th Fourier harmonic gives
+\(i^q e^{2iqI}\); the winding-one phase \(2qI+2\pi m\) has value \(kT_q\)
+and positive second derivative at \(m=k\cos(\pi/q)\), giving the further
+factor \(e^{i\pi/4}\). We retain the direct calculation (14). Visibility
+uses only its common phase within one count; the full return identity (22)
+is derived separately.
+
+\paragraph{Visibility.}
+For \(\chi\ge0\) the sum in (14) is the Fourier transform of a positive measure.
 If \(G\) were smooth near a critical value, choose \(\chi=1\) there with
 support in the smooth interval. Then this transform is \(O((1+|k|)^{-1})\)
 by (14) and reality. Such a measure assigns an interval of radius \(a\)
@@ -955,11 +1041,12 @@ phase is also \(2A\). Hence
 \(\Delta=\det(I-P)=8eA''(u_*)+O(e^2)>0\). For each fixed \(r\),
 \(\Delta_r=\det(I-P^r)=r^2\Delta+O_r(\Delta^2)\) by Cayley--Hamilton.
 In particular these iterates are nondegenerate, and we can exclude
-resonances up to 36. At the primitive time, stationary phase in (14) gives
-the same nonzero universal factor times
-\((\tau/2)e^{i\pi\operatorname{sgn}\Delta/4}/\sqrt{|\Delta|}\) on each side:
-normal incidence makes the sum of the two support values equal to the
-one-link length. Thus \(\Delta\) agrees exactly too.
+resonances up to 36. At the primitive time take \(\chi=1\) near \(\tau\).
+For \(q=2\) the positive Hessian in the start supplies \(e^{i\pi/4}\)
+in addition to the loop phase in (14). Normal incidence makes the sum of
+the two support values equal to the one-link length \(\tau/2\). Thus on
+each side \(Z(k)\sim-\tau e^{ik\tau}/\sqrt{\Delta}\) to leading order, so
+\(\Delta\) agrees exactly too.
 
 In aligned coordinates the derivative of the diameter action differs by
 \(o(e^K)\) in \(C^1\), and the reference Hessian has magnitude at least
@@ -976,8 +1063,9 @@ The next identity concerns a complete asymptotic symbol. In particular it
 does not follow by differentiating or improving the error estimate in (14).
 
 \begin{lemma}[Full-symbol localized return]\label{lem:return}
-Let a smooth planar Dirichlet billiard have a transverse two-link orbit
-of primitive length \(\tau\). Suppose that in an open positive-time window
+Let a smooth bounded planar Dirichlet billiard with strictly positive
+boundary curvature have a transverse two-link orbit of primitive length
+\(\tau\). Suppose that in an open positive-time window
 the only periodic generalized rays are this orbit traversed \(r\) times,
 with \(\det(I-P^r)\ne0\). Let \(\chi\in C_c^\infty\) be supported there
 and equal to one near \(r\tau\). On boundary functions use arclength \(ds\),
@@ -1002,19 +1090,25 @@ flights \(T\), based at either endpoint. Then as \(k\to+\infty\),
 \]
 Here the local trace is the stationary expansion of the diagonal integral,
 with all auxiliary symbols equal to the identity near the specified cycle.
-More generally, without isolation or nondegeneracy, the local response
-of any prescribed transverse chain of \(q\ge1\) flights before time
-localization is \((Q_--Q_+)T^q\) modulo smoothing on that chain.
+More generally, without isolation or nondegeneracy, a prescribed transverse
+chain of \(q\ge1\) flights contributes, modulo smoothing on its spacetime
+patch in the negative temporal cone, the kernel
+\[
+ \frac1{2\pi}\int_0^\infty e^{-ikt}\psi(k)
+              \big[(Q_--Q_+)T^q\big](s,s';k)\,dk,
+\]
+where \(t\) is elapsed time and \(\psi\) cuts off low frequencies and is
+one for large \(k\). This local assertion uses only transversality.
 \end{lemma}
 
 \begin{proof}
 Green's formula against Dirichlet eigenfunctions gives the kernel of
 \(\Lambda\) off time zero used in Section~4.2. Thus Rellich's identity
 makes \(G\) spectral; we do not know the boundary response itself from
-the spectrum. The wavefront trace rule applies off time zero because the
-temporal covector is nonzero. Near the orbit we can use compactly supported
-cutoffs in successive transverse charts and a high positive frequency cutoff.
-The other frequency cone is rapidly decreasing after time testing at
+the spectrum. By the boundary kernel inclusion in \S~4.2, isolation leaves
+only the periodic charts after diagonal pullback and integration. Localize
+in successive transverse charts in spacetime, with temporal covector
+\(-k<0\). The other cone gives rapid decay after time testing as
 \(k\to+\infty\).
 
 \paragraph{Synthesis and reflection.}
@@ -1023,7 +1117,9 @@ The mixed Hessian of the restriction phase has absolute value
 In the calculus of canonical graphs \cite{Hormander} the inverse maps
 \(ds\) back to \(d\alpha\): compose first with the adjoint for these
 densities, then invert the elliptic pseudodifferential factor, including
-all its negative orders. Both inverse identities hold modulo
+all its negative orders. In particular \(E_-^*E_-\) has principal symbol
+\(1/\gamma\) in the angular chart, so \((E_-^*E_-)^{-1}E_-^*\) supplies
+the source weight \(\gamma\) in \S~4.2. Both inverse identities hold modulo
 \(O(k^{-\infty})\) with symbol derivatives on smaller patches. In
 particular the adjoint alone is not the inverse. At a source patch apply
 \(E_-^{-1}\) to the time Fourier transform of the assigned inward trace,
@@ -1041,8 +1137,6 @@ differentiation is done before restricting. The transverse Cauchy
 parametrix is unique there modulo smoothing: a solution with one normal
 root and zero trace has zero symbol by ellipticity of that restriction,
 and the interior solution propagates uniquely to the next section.
-Propagation \cite{MS,GM} rules out contributions to the localized trace
-from outside the periodic charts under the isolation hypothesis.
 
 The Dirichlet sum of outgoing and newly inward traces vanishes to all
 orders after the launch. Thus each new inward trace is \(-B\) times the
@@ -1050,8 +1144,11 @@ preceding one. At the last boundary the two normal terms add to
 \[
  Q_-T^q+Q_+BT^{q-1}=(Q_--Q_+)T^q.
 \]
-This is a finite construction along the chain. It invokes no inverse
-of a global boundary problem at a real eigenfrequency.
+The successive positive time increments add, so the product retains the
+travel time of this chain. Repeats can project to the same spatial phase
+point with different time shifts. We neither sum them at fixed real
+frequency nor identify this product with the global Fourier transform of
+\(\Lambda\); no global real-frequency inverse is used.
 
 \paragraph{Time cutoffs and cyclic traces.}
 Before the remaining stationary integrations use homogeneous phase
@@ -1251,20 +1348,44 @@ oscillatory trace. Polynomials in \(Q,P_0\) are Weyl ordered, with adjoint
 fixing the two real generators. A homogeneous degree refers to the
 commuting Weyl symbol, not to the degree after normal ordering.
 
-The flux-normalized reflection is
-\(A_i=q_{i,-}^{1/2}\Phi_i q_{i,+}^{-1/2}\). It is unitary formally: take
-the two local half-waves with traces cancelling at the cap. Their total
-normal current there is zero. Green's identity transfers this to a transverse
-plane, where Fourier transformation gives the difference of the two forms
-with weight \(\sqrt{1-t^2P^2}\); opposite-sign cross terms cancel in the
-skew Green form. Equivalently localize the data in a small ray tube from a
-plane on the interior side to the cap, with side cutoffs outside propagated
-support; errors there are smoothing. Transfer the plane data to the vertex
-plane by free propagation, which preserves the weight. Polarization and
-the two quadratic gauges give precisely \(A_i^*A_i=I\). The free map
-intertwines the two weights, since before the gauges it commutes with the
-longitudinal multiplier. Thus the normalized product is similar to (25).
+\paragraph{From flux to the formal adjoint.}
+Fix one cap and suppress its index. On a transverse plane strictly inside
+the domain let \(a,b\) be the data of the plus and minus half-waves of
+\S~7.3. Use the complex \(L^2\) pairing in transverse position, conjugate
+linear in the first slot. Near the ray the longitudinal multiplier
+\(q=q(P)=\sqrt{1-t^2P^2}\) is positive and self-adjoint. The field and its
+inward-axis derivative divided by \(k\) on the plane are \(a+b\) and
+\(iq(a-b)\). The integrated current is therefore
+\[
+ \operatorname{Re}\langle a+b,q(a-b)\rangle
+     =\langle a,qa\rangle-\langle b,qb\rangle .
+\]
+The cross terms cancel after pairing, not pointwise. Take packets in a
+smaller compact phase patch and lateral cutoffs with derivatives outside
+both propagated tubes. Green's identity equates this current, modulo
+\(O(k^{-\infty})\) from the cutoffs, to zero at the Dirichlet cap. Free
+propagation to the vertex plane preserves each form since it is unitary
+and commutes with \(q\). There the data satisfy \(b=-\Phi^{\rm raw}a\).
+Polarizing and then using \(\Phi^{\rm raw}=G\Phi G\) and
+\(G^\sigma qG^{-\sigma}=q_\sigma\) gives microlocally
+\[
+ (\Phi^{\rm raw})^*q\Phi^{\rm raw}=q,\qquad
+ \Phi^*q_-\Phi=q_+,\qquad A^*A=I,\quad A=q_-^{1/2}\Phi q_+^{-1/2}.
+\]
 
+To pass to the jets, test the polarized identities on arbitrary Schwartz
+packets rescaled by the unitary dilation \(a(X)\mapsto t^{-1/2}a(x/t)\).
+Cutoffs equal to one near the ray change these pairings by \(O(t^\infty)\).
+In the scaled Fourier kernels of \S~7.4, swapping the variables and
+conjugating takes the adjoint at each Taylor order. Comparing coefficients
+for all pairs of packets thus gives the formal star fixing the real Weyl
+generators. This is not ordinary transposition in the nonorthonormal
+monomial basis. It proves formal unitarity of \(A_i\), not of either
+restriction \(E_i^\sigma\). The free map intertwines the adjacent weights
+since before gauging it commutes with \(q\). Thus the normalized product
+is similar to (25).
+
+\paragraph{Degree filtration.}
 For Weyl degree filtration \(\mathcal W_d\),
 \([\mathcal W_j,\mathcal W_k]\subset\mathcal W_{j+k-2}\) by \([Q,P_0]=i\).
 The logarithms of the near-identity factors have coefficient at \(t^a\) of
@@ -1393,16 +1514,18 @@ with at most 62 steps cannot rise above \(5+31=36\), even inside a
 single polynomial factor. Hence one can truncate the ladders themselves
 for these scalar coefficients, not just the final matrices.
 
-To see explicitly that this computes the Weyl data, use the columns of
-the formal conjugating operator as formal right vectors in the full
-algebra and normalize the \(n\)-th coordinate. They satisfy the same
-coefficient equations. In computing a closed scalar, every intermediate
-coordinate needed in recursively substituting these equations lies in
-the stated section: a discarded path could not return with the remaining
-orders. This also follows by expanding the conjugating columns, which
-obey the same step bound. Thus every division actually used is one of
-the finite nonzero gaps. No equation for a remote resonant component has
-to be solved. The left vectors follow from the inverse conjugation.
+This argument computes \emph{scalars}, not the full eigenvectors through
+order twenty. In the full algebra the conjugacy already supplies formal
+columns and inverse rows satisfying the coefficient equations, normalized
+at \(n\). Substitute these equations only for coordinates that can still
+return. For instance a term of the undifferentiated column at order \(a\)
+reaching \(j\) needs \(|j-n|\le3a\) to get there and
+\(|j-n|\le3(20-a)+2\) to contribute even to a differentiated scalar.
+The same reasoning runs backwards for the dual rows. No path crossing
+the top of the section can return within budget, so neither an omitted
+vector component nor the failure of the truncated commutation rule at
+the top affects the scalar. Every gap used in this substitution is
+nonzero; no remote resonant equation is solved.
 
 \emph{Differentiation.} The diagonal entry of a differentiated conjugacy
 is the pairing of the left and right vectors with the differentiated
@@ -1523,7 +1646,9 @@ Therefore
 \[
  \partial\Phi=it^{m-2}(E^-)^{-1}X^m(E^+q_++E^-q_-\Phi). \tag{30}
 \]
-This works also for \(m=2\) at fixed reference gauge. Put
+This works also for \(m=2\) at fixed reference gauge: the quadratic
+variation remains in the raw restriction, while the gauges and flux
+weights stay fixed. Put
 \(B_*=E^+q_+^{-1/2},\ T_*=q_++A_i^{-1}q_-A_i\). Multiplying (30) out,
 \[
  \frac{A_i^{-1}\partial A_i}{it^{m-2}}=B_*^{-1}X^m B_* T_* . \tag{31}
@@ -1533,8 +1658,10 @@ insertion \(U^{-1}\partial U/(it^{m-2})\), since the varied reflection is
 the rightmost factor. Conjugate (31) by \(V_i\). Then
 \(\log(B_* V_i)=it(\alpha_i Q^3+H_i)+O(t^2)\) and
 \(V_i^{-1}T_*V_i=2+O(t^2)\) with order-\(b\) degree at most \(b\) by the
-commutator filtration. The conjugated insertion is self-adjoint, and the
-same antilinear symmetry as in \S~8.1 gives at extra order \(a\) degrees
+commutator filtration. Differentiating \(A_i^* A_i=I\) at fixed gauges
+makes \(A_i^{-1}\partial A_i\) skew-adjoint. Division by \(it^{m-2}\) and
+unitary conjugation therefore give a self-adjoint insertion. The
+antilinear symmetry of \S~8.1 gives at extra order \(a\) degrees
 congruent to \(m+a\) modulo four. Its highest possible degree is \(m+a\):
 a commutator of order \(b\) adds at most \(b\), as does a flux factor.
 
@@ -1601,11 +1728,21 @@ tangent). This proves congruence subject to the finite nonvanishings.
 
 \section{Certificates and genericity}
 
+\paragraph{Scope of the verifier.}
+The accompanying \texttt{verify.py} supplies the rational rank witnesses
+of \S~10.1, the cleared cubic test on the radial profile and the valuation
+certificate of \S~10.2. The other calculations are consistency checks.
+In particular \texttt{identities} includes both low rank certificates and
+illustrative tests: comparing exponents, evaluating a \(2\times2\)
+determinant and checking a polynomial on a rational grid do not prove
+propagation, the phase convention, noncancellation or orbit multiplicity.
+These are analytic arguments in \S\S~4 and~7.
+
 \subsection{Doublet ranks}
 
 All the small ranks of \S~5 and the first test of \S~6, and every T1 and T2,
-are recomputed in the script. For the profile with sequential coefficients
-from 2 through 10
+are recomputed in the script. For the profile with complex Fourier
+coefficients \(f_2,\ldots,f_{10}\) given in order by
 \[
   3+4i,\ 2+i,\ 5+7i,\ 11-3i,\ 6+5i,\ 13+i,\ 7+8i,\ 4+3i,\ 2-9i
 \]
@@ -1649,8 +1786,9 @@ T2&459&62471&37796&19954\\
 \bottomrule
 \end{tabular}
 \end{center}
-The four rank-three gaps belong to the \texttt{identities} check; the
-\texttt{doublets} check includes all four gaps above 4600. Short paths
+The ranks \(9,7,6,5\) and the four rank-three gaps \(12,14,16,18\) belong
+to \texttt{identities}; \texttt{doublets} includes all four gaps above
+4600. As a separate regression test, short paths
 through gap 40 are also compared with an ordered-composition calculation
 using unnormalized Bessel continuants and Euler derivatives in log radius.
 The divisors in those checks are taken only at regular nodes.
@@ -1689,7 +1827,8 @@ recursion for (24), and taking the two cyclic products. For
 of an eigenvector \(r\) the residual
 \(\sum_{b=1}^a H_b r_{a-b}-\sum_{b=1}^{a-1}\lambda_b r_{a-b}\) gives the
 new eigenvalue coefficient in coordinate \(n\); divide the other entries by
-\(h_n-h_j\) for the new vector. Use the transpose for the left vector. The
+\(h_n-h_j\) for the new vector. The left row is an algebraic dual, so its
+recursion uses the transpose, not the flux adjoint of \S~8.1. The
 column factor \(\zeta^{m-2}\) in (33) is omitted for the reduced matrix.
 The 40 omitted powers sum to \(2\sum_{j=0}^{18}j+19+20=381\).
 
@@ -1740,10 +1879,24 @@ factors on the right. This gives a triangular recursion. Differentiating
 the right eigenvalue recursion and dividing the resulting root differential
 by the root and by \(i\zeta\) bypasses the insertion formula (33).
 
-The \texttt{caps} and \texttt{axis} checks give rank 40 over \(\mathbb F_{65537}\), the
-former at independent cap jets and the latter on this profile at
-\(\zeta=3/4\). Only the latter type of witness is relevant to restricted
-genericity. For \texttt{bound} work in the 257-adic integers with \(i\) lifting 16,
+\paragraph{Auxiliary unequal caps.}
+The separate \texttt{caps} test uses independent germs, not the radial
+family. In the notation of \S~7.3 it takes \(\zeta=1\), \(L=8/5\),
+\((c,s)=(-3/5,4/5)\), \((d_1,d_2)=(1,2)\), \((b_1,b_2)=(11/16,13/32)\)
+and, for \(3\le m\le22\),
+\[
+ u_{1,m}=\frac{17m^2+31m+19}{2m+1},\qquad
+ u_{2,m}=\frac{11m^3+7m+23}{3m+2}.
+\]
+Both \texttt{caps} and \texttt{axis} give rank 40 over \(\mathbb F_{65537}\)
+with \(i=256\). The former tests the formulas at unequal curvatures; it
+cannot establish genericity on radial profiles. The latter evaluates
+radial jet identities at \(\zeta=3/4\), not a smallness condition on that
+real domain. Neither field determinant alone bounds the order at zero.
+
+\paragraph{Radial order certificate.}
+For \texttt{bound} return to the axial profile with \(L=2\). Work in
+the 257-adic integers with \(i\) lifting 16,
 the scale square root lifting 1, and evaluate at \(\zeta=257\). All the
 reduced entries have integral Taylor coefficients in \(\zeta\): the displayed
 series use only unit factorials, unit cap reversions and square roots of
@@ -1814,12 +1967,20 @@ For a profile outside these exceptional sets the determinant and cubic
 condition hold for \emph{all} sufficiently small positive parameters by
 analyticity, not just for a sequence of them.
 
-Morseness on the circle modulo \(\pi\) is open and generic: the two second
-harmonics give determinant 32 in \((A',A'')\), so the degenerate incidence
-has codimension two before projecting out the angle. On the Morse locus
-the gradients of different critical values with respect to those two
-coefficients are \(2(\cos2u,\sin2u)\), distinct modulo \(\pi\); hence ties
-are nongeneric. Nonzero \(f_6\) gives a Morse hexagon profile, though the
+For the second harmonic use the real cosine and sine coefficients of
+\S~10.2, \((a_2,b_2)=(2\operatorname{Re} f_2,-2\operatorname{Im} f_2)\).
+Since its contribution to \(A\) is \(2(a_2\cos2u+b_2\sin2u)\),
+\[
+ \det\frac{\partial(A',A'')}{\partial(a_2,b_2)}=32,\qquad
+ \nabla_{a_2,b_2} A(u)=2(\cos2u,\sin2u).
+\]
+In the original real and imaginary coordinates these are instead
+\(-128\) and \(4(\cos2u,-\sin2u)\). Thus the degenerate incidence has
+codimension two before projecting out the angle, and Morseness modulo
+\(\pi\) is open and generic. At critical points the gradient is also the
+gradient of the critical value, since \(A'=0\). Distinct points modulo
+\(\pi\) give distinct gradients, so ties are nongeneric on the Morse locus.
+Nonzero \(f_6\) gives a Morse hexagon profile, though the
 strict separation at the chosen minimum does not require it. The projection
 of the marked incidence is locally a diffeomorphism at a Morse point, with
 only finitely many branches over each Morse profile. The exceptional analytic
@@ -1844,9 +2005,14 @@ the sequence. This is precisely the asserted threshold for each profile.
 
 \begin{thebibliography}{99}
 \addcontentsline{toc}{section}{References}
+\bibitem{BHL} B. Bogosel, A. Henrot and I. Lucardesi,
+Minimization of the eigenvalues of the Dirichlet-Laplacian with a diameter
+constraint, arXiv:1801.01417.
+
 \bibitem{DSKW} J. De Simoi, V. Kaloshin and Q. Wei,
 Dynamical spectral rigidity among \(\mathbb Z_2\)-symmetric strictly convex
-domains close to a circle, \emph{Ann. of Math.} (2) \textbf{186} (2017), 277--314.
+domains close to a circle, with Appendix~B jointly with H. Hezari,
+\emph{Ann. of Math.} (2) \textbf{186} (2017), 277--314.
 
 \bibitem{Greiner} P. Greiner, An asymptotic expansion for the heat equation,
 \emph{Arch. Rational Mech. Anal.} \textbf{41} (1971), 163--218.
@@ -1854,19 +2020,24 @@ domains close to a circle, \emph{Ann. of Math.} (2) \textbf{186} (2017), 277--31
 \bibitem{GM} V. Guillemin and R. Melrose, The Poisson summation formula for
 manifolds with boundary, \emph{Adv. Math.} \textbf{32} (1979), 204--232.
 
+\bibitem{HHHZ} X. Han, A. Hassell, H. Hezari and S. Zelditch,
+Completeness of boundary traces of eigenfunctions, arXiv:1311.0935.
+
 \bibitem{HZ12} H. Hezari and S. Zelditch, \(C^\infty\) spectral rigidity of
 the ellipse, \emph{Anal. PDE} \textbf{5} (2012), 1105--1132. arXiv:1007.1741.
 
 \bibitem{HZ22} H. Hezari and S. Zelditch, One can hear the shape of ellipses
 of small eccentricity, \emph{Ann. of Math.} (2) \textbf{196} (2022), 1083--1134.
-Preprint arXiv:1907.03882 (2019).
+Revised preprint arXiv:1907.03882v2 (July 15, 2022).
 
 \bibitem{HZJ} H. Hezari and S. Zelditch, Eigenfunction asymptotics and
 spectral rigidity of the ellipse, \emph{J. Spectr. Theory} \textbf{12} (2022),
 23--52. arXiv:2006.16685.
 
 \bibitem{HZC} H. Hezari and S. Zelditch, Centrally symmetric analytic plane
-domains are spectrally determined in this class, arXiv:2104.08534 (2021).
+domains are spectrally determined in this class, \emph{Trans. Amer. Math. Soc.}
+\textbf{376} (2023), no.~11, 7521--7553. doi:10.1090/tran/8889.
+Preprint arXiv:2104.08534.
 
 \bibitem{Hormander} L. H\"ormander, Fourier integral operators. I,
 \emph{Acta Math.} \textbf{127} (1971), 79--183.
@@ -1881,6 +2052,12 @@ Birkhoff normal forms in semi-classical inverse problems,
 
 \bibitem{Kac} M. Kac, Can one hear the shape of a drum?,
 \emph{Amer. Math. Monthly} \textbf{73} (1966), no. 4, part II, 1--23.
+
+\bibitem{Koval} I. Koval, Local strong Birkhoff conjecture and local
+spectral rigidity of almost every ellipse, arXiv:2111.12171v2.
+
+\bibitem{KV} I. Koval and A. Vig, Silent orbits and cancellations in the
+wave trace, revised preprint of October 27, 2026, arXiv:2408.09238v2.
 
 \bibitem{MM} S. Marvizi and R. Melrose, Spectral invariants of convex planar
 regions, \emph{J. Differential Geom.} \textbf{17} (1982), 475--502.
@@ -1904,10 +2081,11 @@ and isospectral sets of plane domains, \emph{Ann. of Math.} (2)
 \textbf{129} (1989), 293--362.
 
 \bibitem{PT} G. Popov and P. Topalov, From K.A.M. tori to isospectral
-invariants and spectral rigidity of billiard tables, arXiv:1602.03155 (2016).
+invariants and spectral rigidity of billiard tables, preprint
+arXiv:1602.03155v2 (February 9, 2019).
 
 \bibitem{PT24} G. Popov and P. Topalov, Elliptic non-degeneracy and spectral
-rigidity of classical billiards, arXiv:2401.16510 (2024).
+rigidity of classical billiards, preprint arXiv:2401.16510v1 (January 29, 2024).
 
 \bibitem{Siegel} C. L. Siegel, {\"U}ber einige Anwendungen diophantischer
 Approximationen, \emph{Abh. Preu\ss. Akad. Wiss., Phys.-Math. Kl.}
@@ -1916,6 +2094,17 @@ Approximationen, \emph{Abh. Preu\ss. Akad. Wiss., Phys.-Math. Kl.}
 \bibitem{SZ} J. Sj\"ostrand and M. Zworski, Quantum monodromy and semi-classical
 trace formulae, \emph{J. Math. Pures Appl.} (9) \textbf{81} (2002), 1--33.
 arXiv:math/0108052.
+
+\bibitem{Vig} A. Vig, The wave trace and Birkhoff billiards,
+\emph{J. Spectr. Theory} \textbf{12} (2022), 877--938. doi:10.4171/JST/440.
+
+\bibitem{Watanabe} K. Watanabe, Plane domains which are spectrally determined,
+\emph{Ann. Global Anal. Geom.} \textbf{18} (2000), 447--475.
+doi:10.1023/A:1006641021540.
+
+\bibitem{WatanabeII} K. Watanabe, sequel to \emph{Plane domains which are
+spectrally determined}, \emph{J. Inequal. Appl.} \textbf{7} (2002), 25--47.
+doi:10.1155/S1025583402000036.
 
 \bibitem{Z00} S. Zelditch, Spectral determination of analytic bi-axisymmetric
 plane domains, \emph{Geom. Funct. Anal.} \textbf{10} (2000), 628--677.

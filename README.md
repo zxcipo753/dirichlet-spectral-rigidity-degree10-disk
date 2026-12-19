@@ -1,6 +1,6 @@
 # Generic Dirichlet spectral rigidity for degree-ten perturbations of the disk
 
-**Peiwei Wu and Qian Peng** · Preprint and verification bundle **v1.0.0** · December 19, 2026  
+**Peiwei Wu and Qian Peng** · Preprint and verification bundle **v1.1.0** · December 19, 2026  
 Correspondence: Qian Peng, `qianpeng@student.unimelb.edu.au`
 
 ## Result
@@ -16,30 +16,31 @@ The reference is the **exact** graph, not an arbitrary family with the same firs
 | `main.tex` | Self-contained manuscript source, including the bibliography |
 | `main.pdf` | Typeset preprint |
 | `verify.py` | Exact arithmetic certificates and regression checks; no input data files |
+| `V110_CHANGELOG.md` | Referee corrections and verification results |
 | `README.md` | Scope, reproduction instructions and expected results |
 | `CITATION.cff` | Citation metadata for the verifier and preferred preprint citation |
 | `.zenodo.json` | Draft preprint deposit metadata |
 
 ## Reproduction
 
-Run in the bundle directory with Tectonic and Python 3.8 or later with a compatible NumPy. The arithmetic was tested with Python 3.8.10 and NumPy 1.24.4. Tectonic may fetch its TeX resources on the first run. The verifier needs no network, database, symbolic algebra package or random seed.
+Run in the bundle directory with Tectonic and Python 3.8 or later with a compatible NumPy. The arithmetic was tested with Python 3.8.10 and NumPy 1.24.4. For offline compilation with cached TeX resources, use `tectonic -C main.tex`. The verifier needs no network, database, symbolic algebra package or random seed.
 
 ```sh
 tectonic main.tex
-python3 verify.py
+python3 -B verify.py
 ```
 
 The default verification is the complete run. Leave Python assertions enabled. A failed check raises an exception; success exits with status 0 and prints `Full finite verification passed. The analytic arguments are not machine-checked.` Use `--jobs 1` to reduce parallel memory use. The following are **partial** diagnostics:
 
 ```sh
-python3 verify.py --only identities
-python3 verify.py --only doublets --jobs 2
-python3 verify.py --only diameter
+python3 -B verify.py --only identities
+python3 -B verify.py --only doublets --jobs 2
+python3 -B verify.py --only diameter
 ```
 
-- `identities` checks the low channel ranks 9, 7, 6, 5 and the four rank-three gaps **12, 14, 16, 18**. It also checks scalar moving-root derivatives, short ordered Bessel paths using a separate continuant calculation, oscillator moments and auxiliary identities.
+- `identities` certifies the low channel ranks 9, 7, 6, 5 and the four rank-three gaps **12, 14, 16, 18**. Its other checks include scalar moving-root derivatives, short Bessel paths, oscillator moments and illustrative identities. The sample inequalities, determinant and polynomial do not certify wave propagation, signs, noncancellation or multiplicity.
 - `doublets` runs T1 and T2 for blocks 2 through 460, including gaps 4602, 4604, 4606 and 4608. `--limit N` shortens this sweep when `2 ≤ N < 460`; a shortened sweep is not a certificate for the theorem.
-- `diameter` checks the ordered 40-row minor specified in Section 10, the lift, the moment constraints, the independent moving-coordinate derivative calculation and the valuation bound.
+- `diameter` uses the three geometries specified in Section 10.2. The unequal `caps` are auxiliary, not a radial witness. `axis` tests the radial jets and cleared cubic condition; `bound` supplies the order certificate for the radial minor.
 
 ## Certificate anchors
 
@@ -62,4 +63,4 @@ In `bound` the matrix has rank **11 modulo 257**. The ordered determinant at `ζ
 
 ## Citation
 
-Peiwei Wu and Qian Peng. *Generic Dirichlet spectral rigidity for degree-ten perturbations of the disk*. Preprint, December 19, 2026. Verification bundle v1.0.0.
+Peiwei Wu and Qian Peng. *Generic Dirichlet spectral rigidity for degree-ten perturbations of the disk*. Preprint, December 19, 2026. Verification bundle v1.1.0.
